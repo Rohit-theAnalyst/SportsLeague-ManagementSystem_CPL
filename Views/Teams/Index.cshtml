@@ -1,0 +1,71 @@
+@model IEnumerable<SportsLeagueManagementSystem_CPL.Models.Team>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TeamName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TeamLogo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.HomeGround)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CoachName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CaptainName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.OwnerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Players)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.TeamName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TeamLogo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.HomeGround)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CoachName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CaptainName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.OwnerName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Players)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.TeamId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.TeamId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.TeamId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

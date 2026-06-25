@@ -1,0 +1,71 @@
+@model IEnumerable<SportsLeagueManagementSystem_CPL.Models.TicketBooking>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MatchId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FanName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TicketCategory)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SeatNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TicketPrice)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BookingStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Match)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.MatchId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.FanName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TicketCategory)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.SeatNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TicketPrice)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.BookingStatus)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Match)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.BookingId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.BookingId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.BookingId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

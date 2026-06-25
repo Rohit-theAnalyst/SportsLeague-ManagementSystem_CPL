@@ -1,0 +1,262 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+
+.dashboard-page {
+    width:100%;
+    min-height: calc(100vh - 80px);
+    padding: 10px;
+    background: url('/images/stadium.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.dashboard-header {
+    position: relative;
+    text-align: center;
+    color: white;
+    margin-bottom: 15px;
+    padding: 10px 0;
+}
+
+.user-profile {
+    position: absolute;
+    right: 20px;
+    top: 0;
+}
+
+    .dashboard-header h1 {
+        font-size: 40px;
+        margin-bottom:5px;
+    }
+
+    .dashboard-header p {
+        font-size: 18px;
+    }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding:15px;
+    
+    
+}
+
+.card {
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.08);
+    min-height: 200px;
+    transition: 0.3s;
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+    width:100%;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+    }
+
+.icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.card span {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.blue {
+    border: 2px solid #2196f3;
+}
+
+.green {
+    border: 2px solid #4caf50;
+}
+
+.purple {
+    border: 2px solid #9c27b0;
+}
+
+.orange {
+    border: 2px solid orange;
+}
+
+.red {
+    border: 2px solid #ff4d4d;
+}
+
+.cyan {
+    border: 2px solid cyan;
+}
+
+
+    .sidebar h2 {
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .sidebar a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 18px 25px;
+        margin:8px 10px;
+        border-radius:12px;
+        transition:0.3s;
+    }
+
+        .sidebar a:hover {
+            background: #3b2cff;
+            
+        }
+
+
+
+
+.logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+.sidebar-header h2 {
+    color: white;
+    font-size: 24px;
+    margin: 0;
+}
+
+.sidebar-logo {
+    width: 60px;
+    height: 60px;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+    .sidebar-header h3 {
+        margin: 0;
+        color: white;
+        font-size: 20px;
+    }
+
+    .sidebar-header p {
+        margin: 0;
+        color: #cccccc;
+        font-size: 12px;
+    }
+
+.sidebar-menu {
+    margin-top: 20px;
+}
+}
+.sidebar a.active{
+    background:linear-gradient(90deg,#6a11cb,#2575fc);
+}
+.user-profile {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    text-align: right;
+}
+.footer {
+    text-align: center;
+    color: white;
+    margin-top: 30px;
+    padding: 15px;
+}
+.top-navbar {
+    height: 80px;
+    background: #020b33;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+}
+
+.top-left h3 {
+    margin: 0;
+}
+
+.top-left p {
+    margin: 0;
+    color: #ccc;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.layout-container {
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background: #04113d;
+}
+
+.main-content {
+    flex: 1;
+    width:100%;
+    overflow-x:hidden;
+}

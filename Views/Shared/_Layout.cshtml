@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SportsLeagueManagementSystem_CPL</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SportsLeagueManagementSystem_CPL.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <body>
+    <!-- TOP NAVBAR -->
+    <div class="top-navbar">
+        <div class="top-left">
+            
+            <h3>CPL ADMIN PORTAL</h3>
+            <p>Sports League Management System</p>
+        </div>
+        <div class="top-right">
+            <span>👤</span>
+            <div>
+                <strong>Welcome, leagueadmin</strong><br />
+                Administrator
+            </div>
+        </div>
+    </div>
+    <!-- MAIN -->
+    <div class="layout-container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <a href="/Dashboard" class="active">🏠 Dashboard</a>
+            <a href="/Teams">👥 Teams</a>
+            <a href="/Players">🏏 Players</a>
+            <a href="/Matches">🗓 Matches</a>
+            <a href="/TicketBooking">🎟 Ticket Booking</a>
+            <a href="/MatchDay">📊 Match Day</a>
+            <a href="/FanLoyalty">⭐ Fan Loyalty</a>
+        </div>
+        <div class="main-content">
+            @RenderBody()
+        </div>
+    </div>
+</body>
+    
+    <div class="main-content">
+        @RenderBody()
+        </div>
+
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,113 @@
+@model SportsLeagueManagementSystem_CPL.Models.TicketBooking
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>TicketBooking</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-2">
+                <label  class="control-label">Match</label>
+                <select asp-for="MatchId" asp-items="ViewBag.MatchId"
+                        class="form-control"> 
+                    <option value="">--Select Match --</option></select>
+                <span asp-validation-for="MatchId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label class="control-label"> Fan Name</label>
+                <input asp-for="FanName" class="form-control" />
+                <span asp-validation-for="FanName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="TicketCategory" class="control-label"></label>
+                <select asp-for="TicketCategory" 
+                        class="form-control"
+                id="TicketCategory" onchange="setPrice()"> 
+                    <option value ="">-- Select Category --</option>
+                <option>GENERAL</option>
+                <option>PREMIUM</option>
+                    <option>VIP</option>
+                <option>BOX</option>
+                
+                </select>
+                <span asp-validation-for="TicketCategory" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="SeatNumber" class="control-label"></label>
+                <input asp-for="SeatNumber" class="form-control" />
+                <span asp-validation-for="SeatNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="TicketPrice" class="control-label"></label>
+                <input asp-for="TicketPrice" class="form-control" id="TicketPrice"></input>
+
+                <span asp-validation-for="TicketPrice" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-2">
+                <label asp-for="BookingStatus" class="control-label"></label>
+                <select asp-for="BookingStatus" 
+                        class="form-control"> 
+                        <option value ="">-- Select Status --</option>
+                    <option>CONFIRMED</option>
+                    <option>CANCELLED</option>
+                    <option>USED</option>
+                    <option>REFUNDED</option>
+                </select>
+                <span asp-validation-for="BookingStatus" class="text-danger"></span>
+            </div>
+
+            
+            <div class="form-group mb-3">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+<script>
+
+      function setPrice()
+
+      {
+
+    var category = document.getElementById("TicketCategory").value;
+
+          var price = document.getElementById("TicketPrice");
+
+          if(category=="GENERAL")
+
+              price.value = 500;
+
+          else if(category=="PREMIUM")
+
+              price.value = 1000;
+
+          else if(category=="VIP")
+
+              price.value = 2000;
+
+          else if(category=="BOX")
+
+              price.value = 5000;
+              else
+              {
+                price.value="";
+              }
+
+      }
+</script>

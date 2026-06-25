@@ -1,0 +1,107 @@
+@model IEnumerable<SportsLeagueManagementSystem_CPL.Models.Player>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TeamId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nationality)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.JerseyNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Position)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BattingStyle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.BowlingStyle)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ContractValue)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ContractStartDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ContractEndDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerStatus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Team)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.TeamId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PlayerName)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Nationality)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.JerseyNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Position)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.BattingStyle)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.BowlingStyle)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ContractValue)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ContractStartDate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ContractEndDate)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PlayerStatus)
+            </td>
+            <td>
+                @item.Team?.TeamName
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.PlayerId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.PlayerId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.PlayerId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
