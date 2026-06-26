@@ -1,71 +1,112 @@
 @model IEnumerable<SportsLeagueManagementSystem_CPL.Models.Team>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Team Management";
+    var teams = Model.ToList();
+    int totalTeams = teams.Count;
+    int totalPlayers = teams.Sum(t => t.Players?.Count ?? 0);
 }
 
-<h1>Index</h1>
+<div class="dashboard-container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Dashboard</a></li>
+                <li class="breadcrumb-item active">Teams</li>
+            </ol>
+        </nav>
+        <h2 class="dashboard-title">Team Management</h2>
+        <p class="dashboard-subtitle">Teams roster and all team related information.</p>
+    </div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.TeamName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TeamLogo)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.HomeGround)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CoachName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.CaptainName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OwnerName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Players)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.TeamName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TeamLogo)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.HomeGround)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.CoachName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.CaptainName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.OwnerName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Players)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.TeamId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.TeamId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.TeamId">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <!-- Add New Team Button -->
+    <div class="action-header">
+        <a asp-action="Create" class="btn-add-new">
+            <span class="btn-icon">+</span> Add New Team
+        </a>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-cards-container">
+        <div class="stat-card stat-card-blue">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <div class="stat-label">Total Teams</div>
+                <div class="stat-value">@totalTeams</div>
+            </div>
+        </div>
+        <div class="stat-card stat-card-green">
+            <div class="stat-icon">⚽</div>
+            <div class="stat-content">
+                <div class="stat-label">Total Players</div>
+                <div class="stat-value">@totalPlayers</div>
+            </div>
+        </div>
+        <div class="stat-card stat-card-purple">
+            <div class="stat-icon">🏟️</div>
+            <div class="stat-content">
+                <div class="stat-label">Active Teams</div>
+                <div class="stat-value">@teams.Count(t => t.TeamName != null)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th class="col-logo">#</th>
+                    <th class="col-name">Team Name</th>
+                    <th class="col-coach">Coach</th>
+                    <th class="col-captain">Captain</th>
+                    <th class="col-ground">Home Ground</th>
+                    <th class="col-players">Players</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (teams.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="no-data">No teams found. <a asp-action="Create" class="link-create">Create one now</a></td>
+                    </tr>
+                }
+                @{ int counter = 1; }
+                @foreach (var item in teams)
+                {
+                    <tr class="table-row">
+                        <td class="col-index">@counter</td>
+                        <td class="col-team-name">
+                            <div class="team-info">
+                                <div class="team-logo-small">⚽</div>
+                                <span class="team-name-text">@item.TeamName</span>
+                            </div>
+                        </td>
+                        <td class="col-coach">@item.CoachName</td>
+                        <td class="col-captain">@item.CaptainName</td>
+                        <td class="col-ground">@item.HomeGround</td>
+                        <td class="col-players">
+                            <span class="badge-players">@(item.Players?.Count ?? 0)</span>
+                        </td>
+                        <td class="col-actions">
+                            <div class="action-buttons">
+                                <a asp-action="Edit" asp-route-id="@item.TeamId" class="btn-action btn-edit" title="Edit">
+                                    <span>✎</span>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.TeamId" class="btn-action btn-details" title="View Details">
+                                    <span>👁</span>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.TeamId" class="btn-action btn-delete" title="Delete">
+                                    <span>🗑</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    counter++;
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

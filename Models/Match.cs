@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Diagnostics.CodeAnalysis;
 
 namespace SportsLeagueManagementSystem_CPL.Models
 {
@@ -25,5 +26,6 @@ namespace SportsLeagueManagementSystem_CPL.Models
                 return $"{Team1?.TeamName} vs {Team2?.TeamName}";
             }
         }
+        
     }
 }

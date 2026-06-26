@@ -1,0 +1,65 @@
+@model IEnumerable<SportsLeagueManagementSystem_CPL.Models.MatchEvent>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MatchId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventMinute)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PlayerId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EventDescription)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Match)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.MatchId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.EventMinute)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.EventType)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PlayerId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.EventDescription)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Match)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.EventId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.EventId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.EventId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

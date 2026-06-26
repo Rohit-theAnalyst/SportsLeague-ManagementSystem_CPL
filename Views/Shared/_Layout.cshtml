@@ -1,57 +1,71 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - SportsLeagueManagementSystem_CPL</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/SportsLeagueManagementSystem_CPL.styles.css" asp-append-version="true" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"] - SportsLeagueManagementSystem_CPL</title>
+	<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/cpl-theme.css" asp-append-version="true" />
 </head>
 <body>
-    <body>
-    <!-- TOP NAVBAR -->
-    <div class="top-navbar">
-        <div class="top-left">
-            
-            <h3>CPL ADMIN PORTAL</h3>
-            <p>Sports League Management System</p>
-        </div>
-        <div class="top-right">
-            <span>👤</span>
-            <div>
-                <strong>Welcome, leagueadmin</strong><br />
-                Administrator
-            </div>
-        </div>
-    </div>
-    <!-- MAIN -->
-    <div class="layout-container">
-        <!-- SIDEBAR -->
-        <div class="sidebar">
-            <a href="/Dashboard" class="active">🏠 Dashboard</a>
-            <a href="/Teams">👥 Teams</a>
-            <a href="/Players">🏏 Players</a>
-            <a href="/Matches">🗓 Matches</a>
-            <a href="/TicketBooking">🎟 Ticket Booking</a>
-            <a href="/MatchDay">📊 Match Day</a>
-            <a href="/FanLoyalty">⭐ Fan Loyalty</a>
-        </div>
-        <div class="main-content">
-            @RenderBody()
-        </div>
-    </div>
-</body>
-    
-    <div class="main-content">
-        @RenderBody()
-        </div>
+	<div class="app-shell">
+		<aside class="sidebar fixed-left">
+			<div class="sidebar-top text-center py-4">
+				<img src="/images/logo.png" alt="CPL" class="sidebar-logo" />
+				<div class="sidebar-title mt-2">CPL Management System</div>
+			</div>
+			<nav class="sidebar-menu">
+				@{ string current = ViewContext.RouteData.Values["controller"]?.ToString() ?? ""; }
+				<a asp-controller="Dashboard" asp-action="Index" class="sidebar-link @(current=="Dashboard"?"active":"")"><i class="fa fa-home me-2"></i> Dashboard</a>
+				<a asp-controller="Teams" asp-action="Index" class="sidebar-link @(current=="Teams"?"active":"")"><i class="fa fa-users me-2"></i> Teams</a>
+				<a asp-controller="Players" asp-action="Index" class="sidebar-link @(current=="Players"?"active":"")"><i class="fa fa-user-gear me-2"></i> Players</a>
+				<a asp-controller="Matches" asp-action="Index" class="sidebar-link @(current=="Matches"?"active":"")"><i class="fa fa-calendar-days me-2"></i> Matches</a>
+				<a asp-controller="TicketBookings" asp-action="Index" class="sidebar-link @(current=="TicketBookings"?"active":"")"><i class="fa fa-ticket-alt me-2"></i> Ticket Booking</a>
+				<a asp-controller="MatchEvents" asp-action="Index" class="sidebar-link @(current=="MatchEvents"?"active":"")"><i class="fa fa-chart-line me-2"></i> Match Day</a>
+				<a asp-controller="FanProfiles" asp-action="Index" class="sidebar-link @(current=="FanProfiles"?"active":"")"><i class="fa fa-star me-2"></i> Fan Loyalty</a>
+				<a asp-controller="Reports" asp-action="Index" class="sidebar-link @(current=="Reports"?"active":"")"><i class="fa fa-file-alt me-2"></i> Reports</a>
+				<a asp-controller="Settings" asp-action="Index" class="sidebar-link @(current=="Settings"?"active":"")"><i class="fa fa-cog me-2"></i> Settings</a>
+			</nav>
+		</aside>
 
-    
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+		<div class="main-wrapper">
+			<header class="topbar d-flex align-items-center justify-content-between px-4">
+				<div class="topbar-left">
+					<h4 class="page-title mb-0">@ViewData["Title"]</h4>
+					<nav aria-label="breadcrumb">
+						<ol class="breadcrumb mb-0">
+							<li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+							<li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+						</ol>
+					</nav>
+				</div>
+				<div class="topbar-right d-flex align-items-center gap-3">
+					<div class="search-box">
+						<input type="search" class="form-control" placeholder="Search..." />
+						<i class="fa fa-search search-icon"></i>
+					</div>
+					<button class="btn btn-icon"><i class="fa fa-bell"></i></button>
+					<div class="profile d-flex align-items-center gap-2">
+						<img src="/images/admin.png" alt="Admin" class="profile-pic" />
+						<div class="profile-info">
+							<div class="profile-name">Admin</div>
+							<div class="profile-role">Administrator</div>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<main class="content-area p-4">
+				@RenderBody()
+			</main>
+		</div>
+	</div>
+
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/js/site.js" asp-append-version="true"></script>
+	@RenderSection("Scripts", required: false)
 </body>
 </html>

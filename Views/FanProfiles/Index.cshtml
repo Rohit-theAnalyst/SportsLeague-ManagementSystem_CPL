@@ -1,0 +1,130 @@
+@model IEnumerable<SportsLeagueManagementSystem_CPL.Models.FanProfile>
+
+@{
+    ViewData["Title"] = "Fan Loyalty & Merchandise Management";
+    var fans = Model.ToList();
+    int totalFans = fans.Count;
+    int gold = fans.Count(f => f.MembershipStatus?.Equals("Gold", StringComparison.OrdinalIgnoreCase) ?? false);
+    int silver = fans.Count(f => f.MembershipStatus?.Equals("Silver", StringComparison.OrdinalIgnoreCase) ?? false);
+    int bronze = fans.Count(f => f.MembershipStatus?.Equals("Bronze", StringComparison.OrdinalIgnoreCase) ?? false);
+    long totalPoints = fans.Sum(f => f.LoyalityPoints);
+}
+
+<div class="dashboard-container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-section">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#" class="breadcrumb-link">Dashboard</a></li>
+                <li class="breadcrumb-item active">Fan Loyalty</li>
+            </ol>
+        </nav>
+        <h2 class="dashboard-title">Fan Loyalty & Merchandise Management</h2>
+        <p class="dashboard-subtitle">Manage fans, loyalty points and merchandise.</p>
+    </div>
+
+    <!-- Add New Fan Button -->
+    <div class="action-header">
+        <a asp-action="Create" class="btn-add-new">
+            <span class="btn-icon">+</span> Enroll New Fan
+        </a>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-cards-container">
+        <div class="stat-card stat-card-blue">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+                <div class="stat-label">Total Fans</div>
+                <div class="stat-value">@totalFans</div>
+            </div>
+        </div>
+        <div class="stat-card stat-card-green">
+            <div class="stat-icon">🟢</div>
+            <div class="stat-content">
+                <div class="stat-label">Active Members</div>
+                <div class="stat-value">@(fans.Count(f => !string.IsNullOrEmpty(f.MembershipStatus)))</div>
+            </div>
+        </div>
+        <div class="stat-card stat-card-purple">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-content">
+                <div class="stat-label">Loyalty Points Issued</div>
+                <div class="stat-value">@(totalPoints / 1000)K</div>
+            </div>
+        </div>
+        <div class="stat-card stat-card-orange">
+            <div class="stat-icon">💎</div>
+            <div class="stat-content">
+                <div class="stat-label">Merchandise Sales</div>
+                <div class="stat-value">₹ 18,75,320</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th class="col-index">#</th>
+                    <th class="col-fan-id">Fan ID</th>
+                    <th class="col-fan-name">Fan Name</th>
+                    <th class="col-team">Favourite Team</th>
+                    <th class="col-membership">Membership Tier</th>
+                    <th class="col-points">Loyalty Points</th>
+                    <th class="col-member-since">Member Since</th>
+                    <th class="col-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (fans.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" class="no-data">No fans found. <a asp-action="Create" class="link-create">Enroll one now</a></td>
+                    </tr>
+                }
+                @{ int counter = 1; }
+                @foreach (var item in fans)
+                {
+                    <tr class="table-row">
+                        <td class="col-index">@counter</td>
+                        <td class="col-fan-id">
+                            <span class="fan-id">FAN@item.FanId.ToString().PadLeft(4, '0')</span>
+                        </td>
+                        <td class="col-fan-name">
+                            <div class="fan-info">
+                                <div class="fan-avatar">@item.FanName.FirstOrDefault()</div>
+                                <span>@item.FanName</span>
+                            </div>
+                        </td>
+                        <td class="col-team">@item.FavouriteTeamId</td>
+                        <td class="col-membership">
+                            <span class="membership-badge @("membership-" + (item.MembershipStatus?.ToLower() ?? "regular"))">
+                                @item.MembershipStatus
+                            </span>
+                        </td>
+                        <td class="col-points">
+                            <span class="points-value">@item.LoyalityPoints.ToString("N0")</span>
+                        </td>
+                        <td class="col-member-since">@item.MemberSince.ToString("dd MMM yyyy")</td>
+                        <td class="col-actions">
+                            <div class="action-buttons">
+                                <a asp-action="Edit" asp-route-id="@item.FanId" class="btn-action btn-edit" title="Edit">
+                                    <span>✎</span>
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.FanId" class="btn-action btn-details" title="View Details">
+                                    <span>👁</span>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.FanId" class="btn-action btn-delete" title="Delete">
+                                    <span>🗑</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    counter++;
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

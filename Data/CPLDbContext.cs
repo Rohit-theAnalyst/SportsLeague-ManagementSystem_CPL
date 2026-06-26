@@ -16,6 +16,10 @@ namespace SportsLeagueManagementSystem_CPL.Data
         public DbSet<Match> Matches { get; set; }
 
         public DbSet<TicketBooking> TicketBookings { get; set; }
+
+        public DbSet<MatchEvent> MatchEvents { get; set; }
+
+        public DbSet<FanProfile> FanProfiles { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
 
         {

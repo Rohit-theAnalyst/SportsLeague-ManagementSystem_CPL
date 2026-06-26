@@ -22,6 +22,36 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.FanProfile", b =>
+                {
+                    b.Property<int>("FanId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FanId"));
+
+                    b.Property<string>("FanName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("FavouriteTeamId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LoyalityPoints")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("MemberSince")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MembershipStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("FanId");
+
+                    b.ToTable("FanProfiles");
+                });
+
             modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.Match", b =>
                 {
                     b.Property<int>("MatchId")
@@ -55,6 +85,38 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                     b.HasIndex("VenueId");
 
                     b.ToTable("Matches");
+                });
+
+            modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.MatchEvent", b =>
+                {
+                    b.Property<int>("EventId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("EventId"));
+
+                    b.Property<string>("EventDescription")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EventMinute")
+                        .HasColumnType("int");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("MatchId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PlayerId")
+                        .HasColumnType("int");
+
+                    b.HasKey("EventId");
+
+                    b.HasIndex("MatchId");
+
+                    b.ToTable("MatchEvents");
                 });
 
             modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.Player", b =>
@@ -237,6 +299,17 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                     b.Navigation("Team2");
 
                     b.Navigation("Venue");
+                });
+
+            modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.MatchEvent", b =>
+                {
+                    b.HasOne("SportsLeagueManagementSystem_CPL.Models.Match", "Match")
+                        .WithMany()
+                        .HasForeignKey("MatchId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Match");
                 });
 
             modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.Player", b =>
