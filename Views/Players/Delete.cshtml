@@ -1,122 +1,67 @@
-@model SportsLeagueManagementSystem_CPL.Models.Player
+@model Player
 
 @{
-    ViewData["Title"] = "Delete";
+	ViewData["Title"] = "Delete Player";
 }
 
-<h1>Delete</h1>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Players")" class="text-decoration-none">Players</a></li>
+			<li class="breadcrumb-item active">Delete</li>
+		</ol>
+	</nav>
+	<h1 class="mb-1">Delete Player</h1>
+	<p class="text-muted mb-0">Permanently delete this player</p>
+</div>
 
-<h3>Are you sure you want to delete this?</h3>
-<div>
-    <h4>SportsLeagueManagementSystem_CPL.Models.Player</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TeamId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TeamId)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PlayerName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlayerName)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Age)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Age)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nationality)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nationality)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.JerseyNumber)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.JerseyNumber)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Position)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Position)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BattingStyle)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BattingStyle)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BowlingStyle)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BowlingStyle)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ContractValue)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ContractValue)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ContractStartDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ContractStartDate)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ContractEndDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ContractEndDate)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PlayerStatus)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlayerStatus)
-        </dd>
-    </dl>
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Team)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Team)
-        </dd>
-    </dl>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="PlayerId" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<!-- Delete Confirmation Card -->
+<div class="row justify-content-center">
+	<div class="col-lg-5">
+		<div class="card border-danger border-2 shadow-sm" style="max-width: 650px; margin: 0 auto;">
+			<div class="card-body p-5">
+				<!-- Warning Alert -->
+				<div class="alert alert-danger d-flex align-items-start mb-4" role="alert">
+					<i class="bi bi-exclamation-triangle me-3 mt-1" style="font-size: 1.5rem;"></i>
+					<div>
+						<strong>Warning!</strong>
+						<p class="mb-0 mt-1">This action cannot be undone. The player record will be permanently deleted.</p>
+					</div>
+				</div>
+
+				<!-- Player Info Card -->
+				<div class="bg-light rounded-2 p-4 mb-4">
+					<div class="text-center">
+						<div style="width: 80px; height: 80px; background: #e9ecef; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto; margin-bottom: 1rem;">
+							<i class="bi bi-person text-muted" style="font-size: 2rem;"></i>
+						</div>
+						<h5 class="fw-bold mb-1">@Model.PlayerName</h5>
+						<small class="text-muted">
+							<i class="bi bi-tag me-1"></i>Jersey #@Model.JerseyNumber
+						</small>
+						<br />
+						<small class="text-muted">
+							<i class="bi bi-star me-1"></i>@(Model.Role ?? "N/A")
+						</small>
+					</div>
+				</div>
+
+				<!-- Delete Form -->
+				<form asp-action="DeleteConfirmed" method="post">
+					<input type="hidden" asp-for="PlayerId" />
+
+					<div class="d-grid gap-2">
+						<button type="submit" class="btn btn-danger">
+							<i class="bi bi-trash me-2"></i>Yes, Delete Player
+						</button>
+						<a href="@Url.Action("Index", "Players")" class="btn btn-secondary">
+							<i class="bi bi-x-circle me-2"></i>Cancel
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>

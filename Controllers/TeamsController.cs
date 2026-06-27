@@ -16,7 +16,22 @@ public class TeamsController : Controller
     // GET: TEAMS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Teams.ToListAsync());
+        try
+        {
+            return View(await _context.Teams.ToListAsync());
+        }
+        catch (InvalidOperationException ex)
+        {
+            // Database connection error
+            ModelState.AddModelError("", "Unable to connect to the database. Please ensure SQL Server is running and accessible.");
+            return View(new List<Team>());
+        }
+        catch (Microsoft.Data.SqlClient.SqlException ex)
+        {
+            // SQL-specific error
+            ModelState.AddModelError("", "Database connection error: " + ex.Message);
+            return View(new List<Team>());
+        }
     }
 
     // GET: TEAMS/Details/5

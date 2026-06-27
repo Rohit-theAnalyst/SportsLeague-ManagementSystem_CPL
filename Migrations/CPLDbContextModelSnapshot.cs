@@ -30,7 +30,19 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FanId"));
 
+                    b.Property<string>("FanEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("FanName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FanPhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FavoriteTeam")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -43,9 +55,16 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                     b.Property<DateTime>("MemberSince")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("MembershipLevel")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("MembershipStatus")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RewardPoints")
+                        .HasColumnType("int");
 
                     b.HasKey("FanId");
 
@@ -62,6 +81,10 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
                     b.Property<DateTime>("MatchDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<string>("Result")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -106,6 +129,9 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("MatchEventId")
+                        .HasColumnType("int");
+
                     b.Property<int>("MatchId")
                         .HasColumnType("int");
 
@@ -115,6 +141,8 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                     b.HasKey("EventId");
 
                     b.HasIndex("MatchId");
+
+                    b.HasIndex("PlayerId");
 
                     b.ToTable("MatchEvents");
                 });
@@ -166,6 +194,10 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("TeamId")
                         .HasColumnType("int");
 
@@ -184,7 +216,15 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TeamId"));
 
+                    b.Property<string>("Captain")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("CaptainName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Coach")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -192,7 +232,15 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("HomeGround")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Logo")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -221,7 +269,18 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BookingId"));
 
+                    b.Property<DateTime>("BookingDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("BookingStatus")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CustomerEmail")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CustomerName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -232,7 +291,17 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                     b.Property<int>("MatchId")
                         .HasColumnType("int");
 
+                    b.Property<int>("NumberOfTickets")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("PricePerTicket")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("SeatNumber")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -241,6 +310,9 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("TicketPrice")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("BookingId");
@@ -309,7 +381,15 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("SportsLeagueManagementSystem_CPL.Models.Player", "Player")
+                        .WithMany()
+                        .HasForeignKey("PlayerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Match");
+
+                    b.Navigation("Player");
                 });
 
             modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.Player", b =>

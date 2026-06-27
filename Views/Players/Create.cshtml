@@ -1,118 +1,172 @@
-@model SportsLeagueManagementSystem_CPL.Models.Player
+@model Player
+@using SportsLeagueManagementSystem_CPL.Data
+
+@inject CPLDbContext DbContext
 
 @{
-    ViewData["Title"] = "Create";
+	ViewData["Title"] = "Create Player";
 }
 
-<h1>Create</h1>
-
-<h4>Player</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="form-group mb-2">
-                <label  class="control-label"> Team </label>
-                <select asp-for="TeamId"
-                        class="form-control"
-                        asp-items="ViewBag.TeamId">
-                    <option value="">-- Select Team --</option>
-                </select>
-                <span asp-validation-for="TeamId" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="PlayerName" class="control-label"></label>
-                <input asp-for="PlayerName" class="form-control" />
-                <span asp-validation-for="PlayerName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="Age" class="control-label"></label>
-                <input asp-for="Age" class="form-control" />
-                <span asp-validation-for="Age" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="Nationality" class="control-label"></label>
-                <input asp-for="Nationality" class="form-control" />
-                <span asp-validation-for="Nationality" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="JerseyNumber" class="control-label"></label>
-                <input asp-for="JerseyNumber" class="form-control" />
-                <span asp-validation-for="JerseyNumber" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="Position" class="control-label"></label>
-                <select asp-for="TeamId"
-                        class="form-control"
-                        asp-items="ViewBag.Position">
-                    <option value="">-- Select Position --</option>
-                </select>
-                <span asp-validation-for="Position" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="BattingStyle" class="control-label"></label>
-                <select asp-for="TeamId"
-                        class="form-control"
-                        asp-items="ViewBag.BattingStyle">
-                    <option value="">-- Select Batting Style --</option>
-                </select>
-                <span asp-validation-for="BattingStyle" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="BowlingStyle" class="control-label"></label>
-                <select asp-for="TeamId"
-                        class="form-control"
-                        asp-items="ViewBag.BowlingStyle">
-                    <option value="">-- Select Bowling Style --</option>
-                </select>
-                <span asp-validation-for="BowlingStyle" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="ContractValue" class="control-label"></label>
-                <input asp-for="ContractValue"  type="number" class="form-control" />
-                <span asp-validation-for="ContractValue" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="ContractStartDate" class="control-label"></label>
-                <input asp-for="ContractStartDate" class="form-control" />
-                <span asp-validation-for="ContractStartDate" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="ContractEndDate" class="control-label"></label>
-                <input asp-for="ContractEndDate" class="form-control" />
-                <span asp-validation-for="ContractEndDate" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="PlayerStatus" class="control-label"></label>
-                <select asp-for="TeamId"
-                        class="form-control"
-                        asp-items="ViewBag.PlayerStatus">
-                    <option value="">-- Select Player Status --</option>
-                </select>
-                <span asp-validation-for="PlayerStatus" class="text-danger"></span>
-            </div>
-
-           
-            <div class="form-group mb-3">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Players")" class="text-decoration-none">Players</a></li>
+			<li class="breadcrumb-item active">Create</li>
+		</ol>
+	</nav>
+	<h1 class="mb-1">Add New Player</h1>
+	<p class="text-muted mb-0">Register a new player to a team</p>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<!-- Form Card -->
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
+			<div class="card-body p-5">
+				<form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
+						<strong>Please fix the following errors:</strong>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+
+					<!-- Player Name -->
+					<div class="mb-3">
+						<label asp-for="PlayerName" class="form-label fw-bold">Player Name *</label>
+						<input asp-for="PlayerName" class="form-control rounded-2" placeholder="Enter full name" required>
+						<span asp-validation-for="PlayerName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Team -->
+					<div class="mb-3">
+						<label asp-for="TeamId" class="form-label fw-bold">Team *</label>
+						<select asp-for="TeamId" class="form-select rounded-2" required>
+							<option value="">Select Team</option>
+							@foreach (var team in DbContext.Teams.OrderBy(t => t.TeamName))
+							{
+								<option value="@team.TeamId">@team.TeamName</option>
+							}
+						</select>
+						<span asp-validation-for="TeamId" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Role -->
+					<div class="mb-3">
+						<label asp-for="Role" class="form-label fw-bold">Role *</label>
+						<select asp-for="Role" class="form-select rounded-2" required>
+							<option value="">Select Role</option>
+							<option value="Batsman">Batsman</option>
+							<option value="Bowler">Bowler</option>
+							<option value="All-rounder">All-rounder</option>
+							<option value="Wicket Keeper">Wicket Keeper</option>
+						</select>
+						<span asp-validation-for="Role" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Jersey Number -->
+					<div class="mb-3">
+						<label asp-for="JerseyNumber" class="form-label fw-bold">Jersey Number</label>
+						<input asp-for="JerseyNumber" type="number" class="form-control rounded-2" placeholder="Enter jersey number" min="1" max="99">
+						<span asp-validation-for="JerseyNumber" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Age -->
+					<div class="mb-3">
+						<label asp-for="Age" class="form-label fw-bold">Age</label>
+						<input asp-for="Age" type="number" class="form-control rounded-2" placeholder="Enter age" min="16" max="50">
+						<span asp-validation-for="Age" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Nationality -->
+					<div class="mb-3">
+						<label asp-for="Nationality" class="form-label fw-bold">Nationality</label>
+						<input asp-for="Nationality" class="form-control rounded-2" placeholder="Enter nationality">
+						<span asp-validation-for="Nationality" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Position -->
+					<div class="mb-3">
+						<label asp-for="Position" class="form-label fw-bold">Position</label>
+						<input asp-for="Position" class="form-control rounded-2" placeholder="e.g., Opener, Middle Order">
+						<span asp-validation-for="Position" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Batting Style -->
+					<div class="mb-3">
+						<label asp-for="BattingStyle" class="form-label fw-bold">Batting Style</label>
+						<select asp-for="BattingStyle" class="form-select rounded-2">
+							<option value="">Select Batting Style</option>
+							<option value="Right-handed">Right-handed</option>
+							<option value="Left-handed">Left-handed</option>
+						</select>
+						<span asp-validation-for="BattingStyle" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Bowling Style -->
+					<div class="mb-3">
+						<label asp-for="BowlingStyle" class="form-label fw-bold">Bowling Style</label>
+						<select asp-for="BowlingStyle" class="form-select rounded-2">
+							<option value="">Select Bowling Style</option>
+							<option value="Fast">Fast</option>
+							<option value="Medium">Medium</option>
+							<option value="Spin">Spin</option>
+							<option value="Off-break">Off-break</option>
+							<option value="Leg-break">Leg-break</option>
+						</select>
+						<span asp-validation-for="BowlingStyle" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Contract Value -->
+					<div class="mb-3">
+						<label asp-for="ContractValue" class="form-label fw-bold">Contract Value</label>
+						<input asp-for="ContractValue" type="number" step="0.01" class="form-control rounded-2" placeholder="Enter contract value" min="0">
+						<span asp-validation-for="ContractValue" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Contract Start Date -->
+					<div class="mb-3">
+						<label asp-for="ContractStartDate" class="form-label fw-bold">Contract Start Date</label>
+						<input asp-for="ContractStartDate" type="datetime-local" class="form-control rounded-2">
+						<span asp-validation-for="ContractStartDate" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Contract End Date -->
+					<div class="mb-3">
+						<label asp-for="ContractEndDate" class="form-label fw-bold">Contract End Date</label>
+						<input asp-for="ContractEndDate" type="datetime-local" class="form-control rounded-2">
+						<span asp-validation-for="ContractEndDate" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Player Status -->
+					<div class="mb-4">
+						<label asp-for="PlayerStatus" class="form-label fw-bold">Player Status</label>
+						<select asp-for="PlayerStatus" class="form-select rounded-2">
+							<option value="">Select Status</option>
+							<option value="Active">Active</option>
+							<option value="Injured">Injured</option>
+							<option value="Retired">Retired</option>
+							<option value="Suspended">Suspended</option>
+							<option value="Inactive">Inactive</option>
+						</select>
+						<span asp-validation-for="PlayerStatus" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Form Actions -->
+					<div class="d-grid gap-2 d-sm-flex">
+						<button type="submit" class="btn btn-primary rounded-2 px-4">
+							<i class="bi bi-check-circle me-2"></i>Add Player
+						</button>
+						<a href="@Url.Action("Index", "Players")" class="btn btn-secondary rounded-2 px-4">
+							<i class="bi bi-x-circle me-2"></i>Cancel
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

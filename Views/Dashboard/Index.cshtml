@@ -1,58 +1,94 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+@model dynamic
 @{
+	ViewData["Title"] = "Dashboard";
 }
-@{
-   ViewData["Title"] = "CPL Dashboard";
-}
+
+<!-- Dashboard Container with Stadium Background -->
 <div class="dashboard-page">
-    <div class="dashboard-header">
-        <h1>🏆 CPL ADMIN DASHBOARD</h1>
-        <p>Manage CPL League Activities Efficiently</p>
+	<!-- Dashboard Header Section -->
+	<div class="dashboard-header">
+		<div class="dashboard-header-content">
+			<!-- Title with Trophy Emoji -->
+			<h1 class="dashboard-title">
+				🏆 CPL ADMIN DASHBOARD
+			</h1>
 
-       
-        </div>
-    <div class="dashboard-grid">
-        <a asp-controller="Teams" asp-action="Index" class="card blue">
-            <div class="icon">👥</div>
-            <h2>Teams</h2>
-            <p>Add, update and manage CPL Teams</p>
-            <span>View Details →</span>
-        </a>
-        <a <a asp-controller="Players" asp-action="Index" class="card green">
-            <div class="icon">🏏</div>
-            <h2>Players</h2>
-            <p>Add, update and manage Players</p>
-            <span>View Details →</span>
-        </a>
-        <a asp-controller="Matches" asp-action="Index" class="card purple">
-            <div class="icon">📅</div>
-            <h2>Matches</h2>
-            <p>Schedule and manage Matches</p>
-            <span>View Details →</span>
-        </a>
-        <a asp-controller="TicketBookings" asp-action="Index" class="card orange">
-            <div class="icon">🎟️</div>
-            <h2>Ticket Booking</h2>
-            <p>Manage ticket inventory</p>
-            <span>View Details →</span>
-        </a>
-        <a asp-controller="MatchEvents" asp-action="Index" class="card red">
-            <div class="icon">📊</div>
-            <h2>Match Day</h2>
-            <p>Live score tracking</p>
-            <span>View Details →</span>
-        </a>
-        <a asp-controller="FanProfiles" asp-action="Index" class="card cyan">
-            <div class="icon">⭐</div>
-            <h2>Fan Loyalty</h2>
-            <p>Rewards & Merchandise</p>
-            <span>View Details →</span>
-        </a>
-    </div>
-        <footer class="footer">
-            © 2026 Sports League Management System - CPL | All Rights Reserved
-        </footer>
+			<!-- Decorative Gold Lines -->
+			<div class="decorative-lines">
+				<span class="decorative-line"></span>
+				<span class="decorative-icon">⭐</span>
+				<span class="decorative-line"></span>
+			</div>
+
+			<!-- Subtitle -->
+			<p class="dashboard-subtitle">Manage CPL League Activities Efficiently</p>
+		</div>
+	</div>
+
+	<!-- Cards Container - Bootstrap Grid -->
+	<div class="dashboard-grid">
+		<!-- Row 1: Teams, Players, Matches -->
+
+		<!-- Teams Card -->
+		<a href="@Url.Action("Index", "Teams")" class="card blue">
+			<div class="icon">
+				<i class="bi bi-people-fill"></i>
+			</div>
+			<h2>Teams</h2>
+			<p>Add, update and manage CPL Teams</p>
+			<span class="view-details">View Details →</span>
+		</a>
+
+		<!-- Players Card -->
+		<a href="@Url.Action("Index", "Players")" class="card green">
+			<div class="icon">
+				<i class="bi bi-person-standing"></i>
+			</div>
+			<h2>Players</h2>
+			<p>Add, update and manage players information</p>
+			<span class="view-details">View Details →</span>
+		</a>
+
+		<!-- Matches Card -->
+		<a href="@Url.Action("Index", "Matches")" class="card purple">
+			<div class="icon">
+				<i class="bi bi-calendar-event-fill"></i>
+			</div>
+			<h2>Matches</h2>
+			<p>Schedule, update and manage matches</p>
+			<span class="view-details">View Details →</span>
+		</a>
+
+		<!-- Row 2: Ticket Booking, Match Day, Fan Loyalty -->
+
+		<!-- Ticket Booking Card -->
+		<a href="@Url.Action("Index", "TicketBookings")" class="card orange">
+			<div class="icon">
+				<i class="bi bi-ticket-perforated"></i>
+			</div>
+			<h2>Ticket Booking</h2>
+			<p>Manage ticket inventory and bookings</p>
+			<span class="view-details">View Details →</span>
+		</a>
+
+		<!-- Match Day Card -->
+		<a href="@Url.Action("Index", "MatchEvents")" class="card red">
+			<div class="icon">
+				<i class="bi bi-graph-up-arrow"></i>
+			</div>
+			<h2>Match Day</h2>
+			<p>Live score tracking and match events</p>
+			<span class="view-details">View Details →</span>
+		</a>
+
+		<!-- Fan Loyalty Card -->
+		<a href="@Url.Action("Index", "FanProfiles")" class="card cyan">
+			<div class="icon">
+				<i class="bi bi-star-fill"></i>
+			</div>
+			<h2>Fan Loyalty</h2>
+			<p>Manage fan loyalty, points and rewards</p>
+			<span class="view-details">View Details →</span>
+		</a>
+	</div>
 </div>
-

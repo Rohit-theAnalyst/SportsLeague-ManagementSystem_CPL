@@ -1,71 +1,195 @@
-@model IEnumerable<SportsLeagueManagementSystem_CPL.Models.TicketBooking>
+@model IEnumerable<TicketBooking>
 
 @{
-    ViewData["Title"] = "Index";
+	ViewData["Title"] = "Ticket Inventory & Booking";
 }
 
-<h1>Index</h1>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item active">Ticket Booking</li>
+		</ol>
+	</nav>
+	<div class="d-flex justify-content-between align-items-start">
+		<div>
+			<h1 class="mb-2">Ticket Inventory & Booking</h1>
+			<p class="text-muted mb-0">Manage tickets, seat inventory and customer bookings</p>
+		</div>
+		<a href="@Url.Action("Create", "TicketBookings")" class="btn btn-primary">
+			<i class="bi bi-plus-circle me-2"></i>New Booking
+		</a>
+	</div>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.MatchId)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.FanName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TicketCategory)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.SeatNumber)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.TicketPrice)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.BookingStatus)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Match)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(model => item.MatchId)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.FanName)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TicketCategory)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.SeatNumber)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.TicketPrice)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.BookingStatus)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Match)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.BookingId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.BookingId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.BookingId">Delete</a>
-            </td>
-        </tr>
+<!-- Stats Cards -->
+@{
+	int totalBookings = Model?.Count() ?? 0;
+	int confirmedBookings = Model?.Count(b => b.BookingStatus == "Confirmed" || b.Status == "Confirmed") ?? 0;
+	int cancelledBookings = Model?.Count(b => b.BookingStatus == "Cancelled" || b.Status == "Cancelled") ?? 0;
+	decimal totalRevenue = Model?.Sum(b => b.TotalPrice) ?? 0;
 }
-    </tbody>
-</table>
+
+<div class="row mb-4">
+	<div class="col-md-3">
+		<div class="card border-0 shadow-sm">
+			<div class="card-body">
+				<div class="d-flex align-items-center">
+					<div class="flex-shrink-0">
+						<div class="bg-primary rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+							<i class="bi bi-ticket-fill text-white"></i>
+						</div>
+					</div>
+					<div class="ms-3">
+						<h6 class="text-muted mb-1">Total Bookings</h6>
+						<h4 class="mb-0">@totalBookings</h4>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<div class="card border-0 shadow-sm">
+			<div class="card-body">
+				<div class="d-flex align-items-center">
+					<div class="flex-shrink-0">
+						<div class="bg-success rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+							<i class="bi bi-check-circle text-white"></i>
+						</div>
+					</div>
+					<div class="ms-3">
+						<h6 class="text-muted mb-1">Confirmed</h6>
+						<h4 class="mb-0">@confirmedBookings</h4>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<div class="card border-0 shadow-sm">
+			<div class="card-body">
+				<div class="d-flex align-items-center">
+					<div class="flex-shrink-0">
+						<div class="bg-danger rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+							<i class="bi bi-x-circle text-white"></i>
+						</div>
+					</div>
+					<div class="ms-3">
+						<h6 class="text-muted mb-1">Cancelled</h6>
+						<h4 class="mb-0">@cancelledBookings</h4>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-md-3">
+		<div class="card border-0 shadow-sm">
+			<div class="card-body">
+				<div class="d-flex align-items-center">
+					<div class="flex-shrink-0">
+						<div class="bg-info rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+							<i class="bi bi-cash-coin text-white"></i>
+						</div>
+					</div>
+					<div class="ms-3">
+						<h6 class="text-muted mb-1">Revenue</h6>
+						<h4 class="mb-0">@totalRevenue.ToString("C0")</h4>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Search Section -->
+<div class="row mb-4">
+	<div class="col-12">
+		<div class="input-group">
+			<span class="input-group-text bg-light border-0">
+				<i class="bi bi-search"></i>
+			</span>
+			<input type="text" class="form-control border-start-0" placeholder="Search by booking ID or customer name..." id="searchInput">
+		</div>
+	</div>
+</div>
+
+<!-- Bookings Table -->
+<div class="card border-0 shadow-sm">
+	<div class="table-responsive">
+		<table class="table table-hover mb-0">
+			<thead class="table-light">
+				<tr>
+					<th style="width: 5%">#</th>
+					<th style="width: 12%">Booking ID</th>
+					<th style="width: 12%">Match</th>
+					<th style="width: 12%">Customer</th>
+					<th style="width: 10%">Category</th>
+					<th style="width: 8%">Seats</th>
+					<th style="width: 10%">Amount</th>
+					<th style="width: 10%">Status</th>
+					<th style="width: 15%">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@if (Model != null && Model.Any())
+				{
+					int rowNum = 1;
+					@foreach (var booking in Model)
+					{
+						<tr>
+							<td>@rowNum</td>
+							<td><strong>@booking.BookingId</strong></td>
+							<td>@(booking.Match?.MatchDisplay ?? "—")</td>
+							<td>@(booking.CustomerName ?? booking.FanName ?? "—")</td>
+							<td>@(booking.TicketCategory ?? "—")</td>
+							<td>
+								<span class="badge bg-light text-dark">@booking.NumberOfTickets</span>
+							</td>
+							<td>@booking.TotalPrice.ToString("C")</td>
+							<td>
+								<span class="badge @((booking.BookingStatus == "Confirmed" || booking.Status == "Confirmed") ? "bg-success" : (booking.BookingStatus == "Cancelled" || booking.Status == "Cancelled") ? "bg-danger" : "bg-warning")">
+									@(booking.BookingStatus ?? booking.Status ?? "—")
+								</span>
+							</td>
+							<td>
+								<a href="@Url.Action("Details", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-primary" title="View">
+									<i class="bi bi-eye"></i>
+								</a>
+								<a href="@Url.Action("Edit", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-info" title="Edit">
+									<i class="bi bi-pencil"></i>
+								</a>
+								<a href="@Url.Action("Delete", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-danger" title="Delete">
+									<i class="bi bi-trash"></i>
+								</a>
+							</td>
+						</tr>
+						rowNum++;
+					}
+				}
+				else
+				{
+					<tr>
+						<td colspan="9" class="text-center py-4 text-muted">
+							<i class="bi bi-inbox" style="font-size: 2rem;"></i>
+							<p class="mt-2">No bookings found</p>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+		document.getElementById('searchInput').addEventListener('keyup', function() {
+			const searchTerm = this.value.toLowerCase();
+			const rows = document.querySelectorAll('tbody tr');
+			rows.forEach(row => {
+				const text = row.textContent.toLowerCase();
+				row.style.display = text.includes(searchTerm) ? '' : 'none';
+			});
+		});
+	</script>
+}

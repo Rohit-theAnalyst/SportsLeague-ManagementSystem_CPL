@@ -19,6 +19,8 @@ namespace SportsLeagueManagementSystem_CPL.Models
 
         public string Position { get; set; } = string.Empty;
 
+        public string Role { get; set; } = string.Empty;
+
         public string BattingStyle { get; set; } = string.Empty;
 
         public string BowlingStyle { get; set; } = string.Empty;

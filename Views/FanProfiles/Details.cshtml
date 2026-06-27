@@ -1,52 +1,104 @@
-@model SportsLeagueManagementSystem_CPL.Models.FanProfile
+@model FanProfile
 
 @{
-    ViewData["Title"] = "Details";
+	ViewData["Title"] = "Fan Details";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>FanProfile</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FanName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FanName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FavouriteTeamId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FavouriteTeamId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.LoyalityPoints)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.LoyalityPoints)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MembershipStatus)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MembershipStatus)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberSince)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MemberSince)
-        </dd>
-    </dl>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "FanProfiles")" class="text-decoration-none">Fan Loyalty</a></li>
+			<li class="breadcrumb-item active">Details</li>
+		</ol>
+	</nav>
+	<div class="d-flex justify-content-between align-items-start">
+		<div>
+			<h1 class="mb-1">Fan Profile Details</h1>
+			<p class="text-muted mb-0">View fan information</p>
+		</div>
+		<div class="btn-group" role="group">
+			<a href="@Url.Action("Edit", "FanProfiles", new { id = Model.FanId })" class="btn btn-info btn-sm">
+				<i class="bi bi-pencil me-2"></i>Edit
+			</a>
+			<a href="@Url.Action("Delete", "FanProfiles", new { id = Model.FanId })" class="btn btn-danger btn-sm">
+				<i class="bi bi-trash me-2"></i>Delete
+			</a>
+		</div>
+	</div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.FanId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<!-- Fan Details Card -->
+<div class="card border-0 shadow-sm" style="max-width: 650px;">
+	<div class="card-body p-5">
+		<!-- Fan Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Fan Name</label>
+			<p class="mb-0">@Model.FanName</p>
+		</div>
+
+		<!-- Email -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Email</label>
+			<p class="mb-0">@(Model.FanEmail ?? "—")</p>
+		</div>
+
+		<!-- Phone Number -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Phone Number</label>
+			<p class="mb-0">@(Model.FanPhoneNumber ?? "—")</p>
+		</div>
+
+		<!-- Membership Level -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Membership Level</label>
+			<p class="mb-0">
+				<span class="badge @(Model.MembershipLevel == "Gold" ? "bg-warning" : Model.MembershipLevel == "Silver" ? "bg-secondary" : Model.MembershipLevel == "Platinum" ? "bg-success" : "bg-light text-dark")">
+					@(Model.MembershipLevel ?? "Standard")
+				</span>
+			</p>
+		</div>
+
+		<!-- Membership Status -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Membership Status</label>
+			<p class="mb-0">
+				<span class="badge @(Model.MembershipStatus == "Active" ? "bg-success" : "bg-danger")">
+					@(Model.MembershipStatus ?? "—")
+				</span>
+			</p>
+		</div>
+
+		<!-- Loyalty Points -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Loyalty Points</label>
+			<p class="mb-0">@Model.LoyalityPoints</p>
+		</div>
+
+		<!-- Reward Points -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Reward Points</label>
+			<p class="mb-0">@Model.RewardPoints</p>
+		</div>
+
+		<!-- Member Since -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Member Since</label>
+			<p class="mb-0">@(Model.MemberSince != DateTime.MinValue ? Model.MemberSince.ToString("MMM dd, yyyy") : "—")</p>
+		</div>
+
+		<!-- Favorite Team -->
+		<div class="mb-4">
+			<label class="form-label fw-bold text-muted">Favorite Team</label>
+			<p class="mb-0">@(Model.FavoriteTeam ?? "—")</p>
+		</div>
+
+		<!-- Back Button -->
+		<div class="d-grid gap-2">
+			<a href="@Url.Action("Index", "FanProfiles")" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-2"></i>Back to Fans
+			</a>
+		</div>
+	</div>
 </div>

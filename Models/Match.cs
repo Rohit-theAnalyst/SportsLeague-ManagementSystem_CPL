@@ -18,6 +18,7 @@ namespace SportsLeagueManagementSystem_CPL.Models
         public Venue? Venue { get; set; }
         public DateTime MatchDate { get; set; }
         public string Status { get; set; } = "Scheduled";
+        public string Result { get; set; } = string.Empty;
 
         public string MatchDisplay
         {

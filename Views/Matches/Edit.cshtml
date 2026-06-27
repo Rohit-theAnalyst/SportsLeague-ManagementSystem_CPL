@@ -1,66 +1,117 @@
-@model SportsLeagueManagementSystem_CPL.Models.Match
+@model Match
+@using SportsLeagueManagementSystem_CPL.Data
+
+@inject CPLDbContext DbContext
 
 @{
-    ViewData["Title"] = "Edit";
+	ViewData["Title"] = "Edit Match";
 }
 
-<h1>Edit</h1>
-
-<h4>Match</h4>
-<hr />
-<div class="row">
-    <div class="col-md-8">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MatchId" />
-            <div class="form-group mb-2">
-                <label class="control-label">Team 1</label>
-                <select asp-for="Team1Id"
-                        asp-items="ViewBag.Team1Id"
-                        class="form-control">
-                </select>
-                <span asp-validation-for="Team1Id" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-2">
-                <label  class="control-label"> Team 2</label>
-                <select asp-for="Team2Id"
-                        asp-items="ViewBag.Team2Id"
-                        class="form-control">
-                </select>
-                <span asp-validation-for="Team2Id" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-2">
-                <label  class="control-label">Venue</label>
-                <select asp-for="VenueId"
-                        asp-items="ViewBag.VenueId"
-                        class="form-control">
-                </select>
-                <span asp-validation-for="VenueId" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-2">
-                <label asp-for="MatchDate" class="control-label"></label>
-                <input asp-for="MatchDate" class="form-control" />
-                <span asp-validation-for="MatchDate" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-2">
-                <label  class="control-label">Match Status</label>
-                <select asp-for="Status"
-                        asp-items="ViewBag.Status"
-                        class="form-control">
-                </select>
-                <span asp-validation-for="Status" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-3">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Matches")" class="text-decoration-none">Matches</a></li>
+			<li class="breadcrumb-item active">Edit</li>
+		</ol>
+	</nav>
+	<h1 class="mb-1">Edit Match</h1>
+	<p class="text-muted mb-0">Update match information</p>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<!-- Form Card -->
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
+			<div class="card-body p-5">
+				<form asp-action="Edit" method="post" enctype="multipart/form-data" novalidate>
+					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
+						<strong>Please fix the following errors:</strong>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+
+					<input type="hidden" asp-for="MatchId" />
+
+					<!-- Team 1 -->
+					<div class="mb-3">
+						<label asp-for="Team1Id" class="form-label fw-bold">Home Team *</label>
+						<select asp-for="Team1Id" class="form-select rounded-2" required>
+							<option value="">Select Home Team</option>
+							@foreach (var team in DbContext.Teams.OrderBy(t => t.TeamName))
+							{
+								<option value="@team.TeamId" selected="@(team.TeamId == Model.Team1Id)">@team.TeamName</option>
+							}
+						</select>
+						<span asp-validation-for="Team1Id" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Team 2 -->
+					<div class="mb-3">
+						<label asp-for="Team2Id" class="form-label fw-bold">Away Team *</label>
+						<select asp-for="Team2Id" class="form-select rounded-2" required>
+							<option value="">Select Away Team</option>
+							@foreach (var team in DbContext.Teams.OrderBy(t => t.TeamName))
+							{
+								<option value="@team.TeamId" selected="@(team.TeamId == Model.Team2Id)">@team.TeamName</option>
+							}
+						</select>
+						<span asp-validation-for="Team2Id" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Venue -->
+					<div class="mb-3">
+						<label asp-for="VenueId" class="form-label fw-bold">Venue *</label>
+						<select asp-for="VenueId" class="form-select rounded-2" required>
+							<option value="">Select Venue</option>
+							@foreach (var venue in DbContext.Venues.OrderBy(v => v.VenueName))
+							{
+								<option value="@venue.VenueId" selected="@(venue.VenueId == Model.VenueId)">@venue.VenueName (@venue.City)</option>
+							}
+						</select>
+						<span asp-validation-for="VenueId" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Match Date -->
+					<div class="mb-3">
+						<label asp-for="MatchDate" class="form-label fw-bold">Match Date & Time *</label>
+						<input asp-for="MatchDate" type="datetime-local" class="form-control rounded-2" required>
+						<span asp-validation-for="MatchDate" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Status -->
+					<div class="mb-3">
+						<label asp-for="Status" class="form-label fw-bold">Status</label>
+						<select asp-for="Status" class="form-select rounded-2">
+							<option value="Scheduled">Scheduled</option>
+							<option value="Live">Live</option>
+							<option value="Completed">Completed</option>
+						</select>
+						<span asp-validation-for="Status" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Result -->
+					<div class="mb-4">
+						<label asp-for="Result" class="form-label fw-bold">Result</label>
+						<textarea asp-for="Result" class="form-control rounded-2" rows="3" placeholder="Match result (if applicable)"></textarea>
+						<span asp-validation-for="Result" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Form Actions -->
+					<div class="d-grid gap-2 d-sm-flex">
+						<button type="submit" class="btn btn-primary rounded-2 px-4">
+							<i class="bi bi-check-circle me-2"></i>Update Match
+						</button>
+						<a href="@Url.Action("Index", "Matches")" class="btn btn-secondary rounded-2 px-4">
+							<i class="bi bi-x-circle me-2"></i>Cancel
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	<partial name="_ValidationScriptsPartial" />
 }

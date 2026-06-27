@@ -13,10 +13,20 @@ namespace SportsLeagueManagementSystem_CPL.Models
 
         public int LoyalityPoints { get; set; }
 
-        public  string MembershipStatus { get; set; } = "Regular";
+        public int RewardPoints { get; set; }
+
+        public string MembershipStatus { get; set; } = "Regular";
+
+        public string MembershipLevel { get; set; } = "Standard";
 
         public DateTime MemberSince { get; set; } = DateTime.Now;
-    } 
+
+        public string FanEmail { get; set; } = string.Empty;
+
+        public string FanPhoneNumber { get; set; } = string.Empty;
+
+        public string FavoriteTeam { get; set; } = string.Empty;
+    }
 
     
 }

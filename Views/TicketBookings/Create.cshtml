@@ -1,113 +1,130 @@
-@model SportsLeagueManagementSystem_CPL.Models.TicketBooking
+@model TicketBooking
+@using SportsLeagueManagementSystem_CPL.Data
+
+@inject CPLDbContext DbContext
 
 @{
-    ViewData["Title"] = "Create";
+	ViewData["Title"] = "Create Booking";
 }
 
-<h1>Create</h1>
-
-<h4>TicketBooking</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="form-group mb-2">
-                <label  class="control-label">Match</label>
-                <select asp-for="MatchId" asp-items="ViewBag.MatchId"
-                        class="form-control"> 
-                    <option value="">--Select Match --</option></select>
-                <span asp-validation-for="MatchId" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label class="control-label"> Fan Name</label>
-                <input asp-for="FanName" class="form-control" />
-                <span asp-validation-for="FanName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="TicketCategory" class="control-label"></label>
-                <select asp-for="TicketCategory" 
-                        class="form-control"
-                id="TicketCategory" onchange="setPrice()"> 
-                    <option value ="">-- Select Category --</option>
-                <option>GENERAL</option>
-                <option>PREMIUM</option>
-                    <option>VIP</option>
-                <option>BOX</option>
-                
-                </select>
-                <span asp-validation-for="TicketCategory" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="SeatNumber" class="control-label"></label>
-                <input asp-for="SeatNumber" class="form-control" />
-                <span asp-validation-for="SeatNumber" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="TicketPrice" class="control-label"></label>
-                <input asp-for="TicketPrice" class="form-control" id="TicketPrice"></input>
-
-                <span asp-validation-for="TicketPrice" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="BookingStatus" class="control-label"></label>
-                <select asp-for="BookingStatus" 
-                        class="form-control"> 
-                        <option value ="">-- Select Status --</option>
-                    <option>CONFIRMED</option>
-                    <option>CANCELLED</option>
-                    <option>USED</option>
-                    <option>REFUNDED</option>
-                </select>
-                <span asp-validation-for="BookingStatus" class="text-danger"></span>
-            </div>
-
-            
-            <div class="form-group mb-3">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "TicketBookings")" class="text-decoration-none">Ticket Booking</a></li>
+			<li class="breadcrumb-item active">Create</li>
+		</ol>
+	</nav>
+	<h1 class="mb-1">Create New Booking</h1>
+	<p class="text-muted mb-0">Register a new ticket booking</p>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<!-- Form Card -->
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
+			<div class="card-body p-5">
+				<form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
+						<strong>Please fix the following errors:</strong>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+
+					<!-- Match -->
+					<div class="mb-3">
+						<label asp-for="MatchId" class="form-label fw-bold">Match *</label>
+						<select asp-for="MatchId" class="form-select rounded-2" required>
+							<option value="">Select Match</option>
+							@foreach (var match in DbContext.Matches.Include(m => m.Team1).Include(m => m.Team2).OrderBy(m => m.MatchDate))
+							{
+								<option value="@match.MatchId">@match.Team1?.TeamName vs @match.Team2?.TeamName - @match.MatchDate.ToString("MMM dd, yyyy")</option>
+							}
+						</select>
+						<span asp-validation-for="MatchId" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Customer Name -->
+					<div class="mb-3">
+						<label asp-for="CustomerName" class="form-label fw-bold">Customer Name *</label>
+						<input asp-for="CustomerName" class="form-control rounded-2" placeholder="Enter customer name" required>
+						<span asp-validation-for="CustomerName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Customer Email -->
+					<div class="mb-3">
+						<label asp-for="CustomerEmail" class="form-label fw-bold">Customer Email</label>
+						<input asp-for="CustomerEmail" type="email" class="form-control rounded-2" placeholder="Enter customer email">
+						<span asp-validation-for="CustomerEmail" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Ticket Category -->
+					<div class="mb-3">
+						<label asp-for="TicketCategory" class="form-label fw-bold">Ticket Category *</label>
+						<select asp-for="TicketCategory" class="form-select rounded-2" required>
+							<option value="">Select Category</option>
+							<option value="General">General</option>
+							<option value="Premium">Premium</option>
+							<option value="VIP">VIP</option>
+							<option value="Family Pack">Family Pack</option>
+						</select>
+						<span asp-validation-for="TicketCategory" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Number of Tickets -->
+					<div class="mb-3">
+						<label asp-for="NumberOfTickets" class="form-label fw-bold">Number of Tickets *</label>
+						<input asp-for="NumberOfTickets" type="number" class="form-control rounded-2" placeholder="Enter number of tickets" min="1" required>
+						<span asp-validation-for="NumberOfTickets" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Price Per Ticket -->
+					<div class="mb-3">
+						<label asp-for="PricePerTicket" class="form-label fw-bold">Price Per Ticket</label>
+						<input asp-for="PricePerTicket" type="number" step="0.01" class="form-control rounded-2" placeholder="Enter price per ticket" min="0">
+						<span asp-validation-for="PricePerTicket" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Total Price -->
+					<div class="mb-3">
+						<label asp-for="TotalPrice" class="form-label fw-bold">Total Price</label>
+						<input asp-for="TotalPrice" type="number" step="0.01" class="form-control rounded-2" placeholder="Enter total price" min="0">
+						<span asp-validation-for="TotalPrice" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Booking Status -->
+					<div class="mb-3">
+						<label asp-for="BookingStatus" class="form-label fw-bold">Status</label>
+						<select asp-for="BookingStatus" class="form-select rounded-2">
+							<option value="Pending">Pending</option>
+							<option value="Confirmed">Confirmed</option>
+							<option value="Cancelled">Cancelled</option>
+						</select>
+						<span asp-validation-for="BookingStatus" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Seat Number -->
+					<div class="mb-4">
+						<label asp-for="SeatNumber" class="form-label fw-bold">Seat Number</label>
+						<input asp-for="SeatNumber" class="form-control rounded-2" placeholder="Enter seat number">
+						<span asp-validation-for="SeatNumber" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Form Actions -->
+					<div class="d-grid gap-2 d-sm-flex">
+						<button type="submit" class="btn btn-primary rounded-2 px-4">
+							<i class="bi bi-check-circle me-2"></i>Create Booking
+						</button>
+						<a href="@Url.Action("Index", "TicketBookings")" class="btn btn-secondary rounded-2 px-4">
+							<i class="bi bi-x-circle me-2"></i>Cancel
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>
-<script>
 
-      function setPrice()
-
-      {
-
-    var category = document.getElementById("TicketCategory").value;
-
-          var price = document.getElementById("TicketPrice");
-
-          if(category=="GENERAL")
-
-              price.value = 500;
-
-          else if(category=="PREMIUM")
-
-              price.value = 1000;
-
-          else if(category=="VIP")
-
-              price.value = 2000;
-
-          else if(category=="BOX")
-
-              price.value = 5000;
-              else
-              {
-                price.value="";
-              }
-
-      }
-</script>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

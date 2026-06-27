@@ -1,0 +1,326 @@
+@{
+	ViewData["Title"] = "Settings";
+}
+
+<div class="row mb-4">
+	<div class="col-12">
+		<h1 class="text-white fw-bold mb-2">
+			<i class="bi bi-gear me-2"></i>Settings
+		</h1>
+		<p class="text-light">Manage application settings and preferences</p>
+	</div>
+</div>
+
+<!-- Tabs for Settings -->
+<div class="row">
+	<div class="col-12">
+		<ul class="nav nav-tabs nav-tabs-custom mb-4" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin-settings" type="button" role="tab">
+					<i class="bi bi-person me-2"></i>Admin Profile
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security-settings" type="button" role="tab">
+					<i class="bi bi-shield me-2"></i>Security
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="app-tab" data-bs-toggle="tab" data-bs-target="#app-settings" type="button" role="tab">
+					<i class="bi bi-sliders me-2"></i>Application
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="about-tab" data-bs-toggle="tab" data-bs-target="#about-settings" type="button" role="tab">
+					<i class="bi bi-info-circle me-2"></i>About
+				</button>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<!-- Tab Content -->
+<div class="tab-content">
+	<!-- Admin Profile Tab -->
+	<div class="tab-pane fade show active" id="admin-settings" role="tabpanel">
+		<div class="row">
+			<div class="col-lg-8">
+				<div class="card">
+					<div class="card-header">
+						<h5 class="mb-0">
+							<i class="bi bi-person me-2"></i>Admin Profile Information
+						</h5>
+					</div>
+					<div class="card-body">
+						<form>
+							<div class="row mb-3">
+								<div class="col-md-6">
+									<label class="form-label">
+										<i class="bi bi-person me-2"></i>Full Name
+									</label>
+									<input type="text" class="form-control" value="Admin User" placeholder="Full name">
+								</div>
+								<div class="col-md-6">
+									<label class="form-label">
+										<i class="bi bi-envelope me-2"></i>Email
+									</label>
+									<input type="email" class="form-control" value="admin@cpl.com" placeholder="Email address">
+								</div>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-telephone me-2"></i>Phone Number
+								</label>
+								<input type="tel" class="form-control" placeholder="Phone number">
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-building me-2"></i>Organization
+								</label>
+								<input type="text" class="form-control" value="CPL Sports League" placeholder="Organization name">
+							</div>
+
+							<div class="d-flex gap-2">
+								<button type="submit" class="btn btn-primary rounded-3 px-4">
+									<i class="bi bi-check-circle me-2"></i>Save Changes
+								</button>
+								<button type="reset" class="btn btn-secondary rounded-3 px-4">
+									<i class="bi bi-x-circle me-2"></i>Cancel
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Security Tab -->
+	<div class="tab-pane fade" id="security-settings" role="tabpanel">
+		<div class="row">
+			<div class="col-lg-8">
+				<div class="card">
+					<div class="card-header">
+						<h5 class="mb-0">
+							<i class="bi bi-lock me-2"></i>Change Password
+						</h5>
+					</div>
+					<div class="card-body">
+						<form>
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-key me-2"></i>Current Password *
+								</label>
+								<input type="password" class="form-control" placeholder="Enter current password" required>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-key me-2"></i>New Password *
+								</label>
+								<input type="password" class="form-control" placeholder="Enter new password" required>
+								<small class="text-light">Password must be at least 8 characters</small>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-key me-2"></i>Confirm Password *
+								</label>
+								<input type="password" class="form-control" placeholder="Confirm new password" required>
+							</div>
+
+							<div class="d-flex gap-2">
+								<button type="submit" class="btn btn-primary rounded-3 px-4">
+									<i class="bi bi-check-circle me-2"></i>Update Password
+								</button>
+								<button type="reset" class="btn btn-secondary rounded-3 px-4">
+									<i class="bi bi-x-circle me-2"></i>Cancel
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+
+				<div class="card mt-3">
+					<div class="card-header">
+						<h5 class="mb-0">
+							<i class="bi bi-shield-lock me-2"></i>Active Sessions
+						</h5>
+					</div>
+					<div class="card-body">
+						<div class="list-group list-group-flush">
+							<div class="list-group-item bg-transparent border-bottom border-secondary">
+								<div class="d-flex justify-content-between align-items-center py-2">
+									<div>
+										<strong class="text-white">Chrome - Windows</strong>
+										<br />
+										<small class="text-light">Last active: Today at 2:30 PM</small>
+									</div>
+									<span class="badge bg-success">Current</span>
+								</div>
+							</div>
+							<div class="list-group-item bg-transparent">
+								<div class="d-flex justify-content-between align-items-center py-2">
+									<div>
+										<strong class="text-white">Mobile Safari - iOS</strong>
+										<br />
+										<small class="text-light">Last active: 2 days ago</small>
+									</div>
+									<button class="btn btn-sm btn-danger rounded-2">Logout</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Application Settings Tab -->
+	<div class="tab-pane fade" id="app-settings" role="tabpanel">
+		<div class="row">
+			<div class="col-lg-8">
+				<div class="card">
+					<div class="card-header">
+						<h5 class="mb-0">
+							<i class="bi bi-sliders me-2"></i>Application Settings
+						</h5>
+					</div>
+					<div class="card-body">
+						<form>
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-palette me-2"></i>Theme
+								</label>
+								<select class="form-select">
+									<option selected>Dark (Current)</option>
+									<option>Light</option>
+									<option>Auto</option>
+								</select>
+							</div>
+
+							<div class="mb-3">
+								<label class="form-label">
+									<i class="bi bi-gear me-2"></i>Items Per Page
+								</label>
+								<input type="number" class="form-control" value="10" placeholder="Number of items">
+							</div>
+
+							<div class="form-check mb-3">
+								<input class="form-check-input" type="checkbox" id="notifications" checked>
+								<label class="form-check-label text-light" for="notifications">
+									<i class="bi bi-bell me-2"></i>Enable Notifications
+								</label>
+							</div>
+
+							<div class="form-check mb-3">
+								<input class="form-check-input" type="checkbox" id="reports" checked>
+								<label class="form-check-label text-light" for="reports">
+									<i class="bi bi-file-earmark me-2"></i>Auto-generate Reports
+								</label>
+							</div>
+
+							<div class="form-check mb-4">
+								<input class="form-check-input" type="checkbox" id="backup" checked>
+								<label class="form-check-label text-light" for="backup">
+									<i class="bi bi-cloud-check me-2"></i>Daily Backup
+								</label>
+							</div>
+
+							<div class="d-flex gap-2">
+								<button type="submit" class="btn btn-primary rounded-3 px-4">
+									<i class="bi bi-check-circle me-2"></i>Save Settings
+								</button>
+								<button type="reset" class="btn btn-secondary rounded-3 px-4">
+									<i class="bi bi-arrow-clockwise me-2"></i>Reset to Default
+								</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- About Tab -->
+	<div class="tab-pane fade" id="about-settings" role="tabpanel">
+		<div class="row">
+			<div class="col-lg-8">
+				<div class="card">
+					<div class="card-header">
+						<h5 class="mb-0">
+							<i class="bi bi-info-circle me-2"></i>About CPL Admin Portal
+						</h5>
+					</div>
+					<div class="card-body">
+						<div class="text-center mb-4">
+							<i class="bi bi-cricket text-cpl-accent" style="font-size: 3rem;"></i>
+						</div>
+
+						<div class="mb-3">
+							<label class="text-white fw-bold">Application Name</label>
+							<p class="text-light">CPL Admin Portal</p>
+						</div>
+
+						<div class="mb-3">
+							<label class="text-white fw-bold">Version</label>
+							<p class="text-light">1.0.0</p>
+						</div>
+
+						<div class="mb-3">
+							<label class="text-white fw-bold">Release Date</label>
+							<p class="text-light">January 2026</p>
+						</div>
+
+						<div class="mb-3">
+							<label class="text-white fw-bold">Database Version</label>
+							<p class="text-light">1.0.0</p>
+						</div>
+
+						<div class="mb-4">
+							<label class="text-white fw-bold">Description</label>
+							<p class="text-light">A comprehensive Sports League Management System for the Caribbean Premier League (CPL). Manage teams, players, matches, tickets, and fan loyalty programs.</p>
+						</div>
+
+						<div class="border-top border-secondary pt-3">
+							<p class="text-light small mb-0">
+								<i class="bi bi-c-circle me-1"></i>2026 CPL Admin Portal. All rights reserved.
+							</p>
+							<p class="text-light small mt-2">
+								Developed with <i class="bi bi-heart-fill text-danger"></i> using ASP.NET Core MVC & Bootstrap 5
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.nav-tabs-custom {
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.nav-tabs-custom .nav-link {
+		color: var(--text-light);
+		border: none;
+		border-bottom: 3px solid transparent;
+		padding: 1rem;
+		transition: all 0.3s ease;
+	}
+
+	.nav-tabs-custom .nav-link:hover {
+		border-bottom-color: var(--cpl-primary);
+		color: var(--cpl-accent);
+	}
+
+	.nav-tabs-custom .nav-link.active {
+		background: none;
+		border-bottom-color: var(--cpl-primary);
+		color: var(--cpl-accent);
+		font-weight: 600;
+	}
+</style>

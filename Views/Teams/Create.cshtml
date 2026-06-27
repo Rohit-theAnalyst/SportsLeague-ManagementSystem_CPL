@@ -1,66 +1,118 @@
-@model SportsLeagueManagementSystem_CPL.Models.Team
+@model Team
 
 @{
-    ViewData["Title"] = "Create";
+	ViewData["Title"] = "Create Team";
 }
 
-<h1>Create</h1>
-
-<h4>Team</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="form-group mb-2">
-                <label asp-for="TeamName" class="control-label"></label>
-                <input asp-for="TeamName" class="form-control" />
-                <span asp-validation-for="TeamName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="TeamLogo" class="control-label"></label>
-                <input asp-for="TeamLogo" class="form-control" />
-                <span asp-validation-for="TeamLogo" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="HomeGround" class="control-label"></label>
-                <input asp-for="HomeGround" class="form-control" />
-                <span asp-validation-for="HomeGround" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="CoachName" class="control-label"></label>
-                <input asp-for="CoachName" class="form-control" />
-                <span asp-validation-for="CoachName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="CaptainName" class="control-label"></label>
-                <input asp-for="CaptainName" class="form-control" />
-                <span asp-validation-for="CaptainName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="OwnerName" class="control-label"></label>
-                <input asp-for="OwnerName" class="form-control" />
-                <span asp-validation-for="OwnerName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-2">
-                <label asp-for="Players" class="control-label"></label>
-                <input asp-for="Players" class="form-control" />
-                <span asp-validation-for="Players" class="text-danger"></span>
-            </div>
-            <div class="form-group mb-3">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Teams")" class="text-decoration-none">Teams</a></li>
+			<li class="breadcrumb-item active">Create</li>
+		</ol>
+	</nav>
+	<h1 class="mb-1">Create New Team</h1>
+	<p class="text-muted mb-0">Add a new team to the league</p>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<!-- Form Card -->
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
+			<div class="card-body p-5">
+				<form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
+					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
+						<strong>Please fix the following errors:</strong>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+
+					<!-- Team Name -->
+					<div class="mb-3">
+						<label asp-for="TeamName" class="form-label fw-bold">Team Name *</label>
+						<input asp-for="TeamName" class="form-control rounded-2" placeholder="Enter team name" required>
+						<span asp-validation-for="TeamName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Coach Name -->
+					<div class="mb-3">
+						<label asp-for="CoachName" class="form-label fw-bold">Coach Name</label>
+						<input asp-for="CoachName" class="form-control rounded-2" placeholder="Enter coach name">
+						<span asp-validation-for="CoachName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Coach (Additional) -->
+					<div class="mb-3">
+						<label asp-for="Coach" class="form-label fw-bold">Coach Details</label>
+						<input asp-for="Coach" class="form-control rounded-2" placeholder="Additional coach information">
+						<span asp-validation-for="Coach" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Home Ground -->
+					<div class="mb-3">
+						<label asp-for="HomeGround" class="form-label fw-bold">Home Ground</label>
+						<input asp-for="HomeGround" class="form-control rounded-2" placeholder="Enter home stadium name">
+						<span asp-validation-for="HomeGround" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Captain Name -->
+					<div class="mb-3">
+						<label asp-for="CaptainName" class="form-label fw-bold">Captain Name</label>
+						<input asp-for="CaptainName" class="form-control rounded-2" placeholder="Enter captain name">
+						<span asp-validation-for="CaptainName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Captain (Additional) -->
+					<div class="mb-3">
+						<label asp-for="Captain" class="form-label fw-bold">Captain Details</label>
+						<input asp-for="Captain" class="form-control rounded-2" placeholder="Additional captain information">
+						<span asp-validation-for="Captain" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Owner Name -->
+					<div class="mb-3">
+						<label asp-for="OwnerName" class="form-label fw-bold">Owner Name</label>
+						<input asp-for="OwnerName" class="form-control rounded-2" placeholder="Enter team owner name">
+						<span asp-validation-for="OwnerName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Description -->
+					<div class="mb-3">
+						<label asp-for="Description" class="form-label fw-bold">Description</label>
+						<textarea asp-for="Description" class="form-control rounded-2" rows="4" placeholder="Enter team description"></textarea>
+						<span asp-validation-for="Description" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Team Logo URL -->
+					<div class="mb-3">
+						<label asp-for="TeamLogo" class="form-label fw-bold">Team Logo URL</label>
+						<input asp-for="TeamLogo" type="text" class="form-control rounded-2" placeholder="Enter logo image URL">
+						<span asp-validation-for="TeamLogo" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Logo (Alternate) -->
+					<div class="mb-4">
+						<label asp-for="Logo" class="form-label fw-bold">Logo Alternate</label>
+						<input asp-for="Logo" type="text" class="form-control rounded-2" placeholder="Enter alternate logo URL">
+						<span asp-validation-for="Logo" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Form Actions -->
+					<div class="d-grid gap-2 d-sm-flex">
+						<button type="submit" class="btn btn-primary rounded-2 px-4">
+							<i class="bi bi-check-circle me-2"></i>Create Team
+						</button>
+						<a href="@Url.Action("Index", "Teams")" class="btn btn-secondary rounded-2 px-4">
+							<i class="bi bi-x-circle me-2"></i>Cancel
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

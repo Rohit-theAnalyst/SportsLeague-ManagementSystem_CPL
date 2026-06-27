@@ -1,66 +1,112 @@
-@model SportsLeagueManagementSystem_CPL.Models.TicketBooking
+@model TicketBooking
 
 @{
-    ViewData["Title"] = "Details";
+	ViewData["Title"] = "Booking Details";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>TicketBooking</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MatchId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MatchId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.FanName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.FanName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TicketCategory)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TicketCategory)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SeatNumber)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SeatNumber)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TicketPrice)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TicketPrice)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BookingStatus)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BookingStatus)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Match)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Match)
-        </dd>
-    </dl>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "TicketBookings")" class="text-decoration-none">Ticket Booking</a></li>
+			<li class="breadcrumb-item active">Details</li>
+		</ol>
+	</nav>
+	<div class="d-flex justify-content-between align-items-start">
+		<div>
+			<h1 class="mb-1">Booking Details</h1>
+			<p class="text-muted mb-0">View booking information</p>
+		</div>
+		<div class="btn-group" role="group">
+			<a href="@Url.Action("Edit", "TicketBookings", new { id = Model.BookingId })" class="btn btn-info btn-sm">
+				<i class="bi bi-pencil me-2"></i>Edit
+			</a>
+			<a href="@Url.Action("Delete", "TicketBookings", new { id = Model.BookingId })" class="btn btn-danger btn-sm">
+				<i class="bi bi-trash me-2"></i>Delete
+			</a>
+		</div>
+	</div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.BookingId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<!-- Booking Details Card -->
+<div class="card border-0 shadow-sm" style="max-width: 650px;">
+	<div class="card-body p-5">
+		<!-- Booking ID -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Booking ID</label>
+			<p class="mb-0">@Model.BookingId</p>
+		</div>
+
+		<!-- Match -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Match</label>
+			<p class="mb-0">@(Model.Match?.MatchDisplay ?? "—")</p>
+		</div>
+
+		<!-- Customer Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Customer Name</label>
+			<p class="mb-0">@(Model.CustomerName ?? Model.FanName ?? "—")</p>
+		</div>
+
+		<!-- Customer Email -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Customer Email</label>
+			<p class="mb-0">@(Model.CustomerEmail ?? "—")</p>
+		</div>
+
+		<!-- Ticket Category -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Ticket Category</label>
+			<p class="mb-0">@(Model.TicketCategory ?? "—")</p>
+		</div>
+
+		<!-- Number of Tickets -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Number of Tickets</label>
+			<p class="mb-0">@Model.NumberOfTickets</p>
+		</div>
+
+		<!-- Price Per Ticket -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Price Per Ticket</label>
+			<p class="mb-0">@(Model.PricePerTicket?.ToString("C") ?? "—")</p>
+		</div>
+
+		<!-- Total Price -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Total Price</label>
+			<p class="mb-0">@Model.TotalPrice.ToString("C")</p>
+		</div>
+
+		<!-- Seat Number -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Seat Number</label>
+			<p class="mb-0">@(Model.SeatNumber ?? "—")</p>
+		</div>
+
+		<!-- Booking Date -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Booking Date</label>
+			<p class="mb-0">@(Model.BookingDate != DateTime.MinValue ? Model.BookingDate.ToString("MMM dd, yyyy HH:mm") : "—")</p>
+		</div>
+
+		<!-- Booking Status -->
+		<div class="mb-4">
+			<label class="form-label fw-bold text-muted">Status</label>
+			<p class="mb-0">
+				<span class="badge @((Model.BookingStatus == "Confirmed" || Model.Status == "Confirmed") ? "bg-success" : (Model.BookingStatus == "Cancelled" || Model.Status == "Cancelled") ? "bg-danger" : "bg-warning")">
+					@(Model.BookingStatus ?? Model.Status ?? "—")
+				</span>
+			</p>
+		</div>
+
+		<!-- Back Button -->
+		<div class="d-grid gap-2">
+			<a href="@Url.Action("Index", "TicketBookings")" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-2"></i>Back to Bookings
+			</a>
+		</div>
+	</div>
 </div>

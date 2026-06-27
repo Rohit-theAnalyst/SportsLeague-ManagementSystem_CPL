@@ -8,6 +8,8 @@ namespace SportsLeagueManagementSystem_CPL.Models
         [Key]
         public int EventId { get; set; }
 
+        public int MatchEventId { get; set; }
+
         [ForeignKey("Match")]
         public int MatchId { get; set; }    
 
@@ -20,5 +22,7 @@ namespace SportsLeagueManagementSystem_CPL.Models
         public string EventDescription { get; set; } = string.Empty;
 
         public Match? Match { get; set; }
+
+        public Player? Player { get; set; }
     }
 }

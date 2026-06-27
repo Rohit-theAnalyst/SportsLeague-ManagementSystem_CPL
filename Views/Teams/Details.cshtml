@@ -1,66 +1,108 @@
-@model SportsLeagueManagementSystem_CPL.Models.Team
+@model Team
 
 @{
-    ViewData["Title"] = "Details";
+	ViewData["Title"] = "Team Details";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Team</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TeamName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TeamName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TeamLogo)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TeamLogo)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.HomeGround)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.HomeGround)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CoachName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CoachName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.CaptainName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.CaptainName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OwnerName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OwnerName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Players)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Players)
-        </dd>
-    </dl>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Teams")" class="text-decoration-none">Teams</a></li>
+			<li class="breadcrumb-item active">Details</li>
+		</ol>
+	</nav>
+	<div class="d-flex justify-content-between align-items-start">
+		<div>
+			<h1 class="mb-1">Team Details</h1>
+			<p class="text-muted mb-0">View team information</p>
+		</div>
+		<div class="btn-group" role="group">
+			<a href="@Url.Action("Edit", "Teams", new { id = Model.TeamId })" class="btn btn-info btn-sm">
+				<i class="bi bi-pencil me-2"></i>Edit
+			</a>
+			<a href="@Url.Action("Delete", "Teams", new { id = Model.TeamId })" class="btn btn-danger btn-sm">
+				<i class="bi bi-trash me-2"></i>Delete
+			</a>
+		</div>
+	</div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.TeamId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<!-- Team Details Card -->
+<div class="card border-0 shadow-sm" style="max-width: 650px;">
+	<div class="card-body p-5">
+		<!-- Logo Section -->
+		<div class="text-center mb-4">
+			@if (!string.IsNullOrEmpty(Model.Logo))
+			{
+				<img src="@Model.Logo" alt="@Model.TeamName" class="rounded-2" style="max-width: 150px; max-height: 150px; object-fit: cover;">
+			}
+			else if (!string.IsNullOrEmpty(Model.TeamLogo))
+			{
+				<img src="@Model.TeamLogo" alt="@Model.TeamName" class="rounded-2" style="max-width: 150px; max-height: 150px; object-fit: cover;">
+			}
+			else
+			{
+				<div class="bg-light rounded-2 d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; margin: 0 auto;">
+					<i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+				</div>
+			}
+		</div>
+
+		<!-- Team Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Team Name</label>
+			<p class="mb-0">@Model.TeamName</p>
+		</div>
+
+		<!-- Coach Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Coach Name</label>
+			<p class="mb-0">@(Model.CoachName ?? "—")</p>
+		</div>
+
+		<!-- Coach Details -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Coach Details</label>
+			<p class="mb-0">@(Model.Coach ?? "—")</p>
+		</div>
+
+		<!-- Captain Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Captain Name</label>
+			<p class="mb-0">@(Model.CaptainName ?? "—")</p>
+		</div>
+
+		<!-- Captain Details -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Captain Details</label>
+			<p class="mb-0">@(Model.Captain ?? "—")</p>
+		</div>
+
+		<!-- Home Ground -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Home Ground</label>
+			<p class="mb-0">@(Model.HomeGround ?? "—")</p>
+		</div>
+
+		<!-- Owner Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Owner Name</label>
+			<p class="mb-0">@(Model.OwnerName ?? "—")</p>
+		</div>
+
+		<!-- Description -->
+		<div class="mb-4">
+			<label class="form-label fw-bold text-muted">Description</label>
+			<p class="mb-0">@(Model.Description ?? "—")</p>
+		</div>
+
+		<!-- Back Button -->
+		<div class="d-grid gap-2">
+			<a href="@Url.Action("Index", "Teams")" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-2"></i>Back to Teams
+			</a>
+		</div>
+	</div>
 </div>

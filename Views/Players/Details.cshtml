@@ -1,108 +1,131 @@
-@model SportsLeagueManagementSystem_CPL.Models.Player
+@model Player
 
 @{
-    ViewData["Title"] = "Details";
+	ViewData["Title"] = "Player Details";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>Player</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TeamId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TeamId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PlayerName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlayerName)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Age)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Age)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nationality)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nationality)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.JerseyNumber)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.JerseyNumber)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Position)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Position)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BattingStyle)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BattingStyle)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.BowlingStyle)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.BowlingStyle)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ContractValue)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ContractValue)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ContractStartDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ContractStartDate)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ContractEndDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.ContractEndDate)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PlayerStatus)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlayerStatus)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Team)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Team)
-        </dd>
-    </dl>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Players")" class="text-decoration-none">Players</a></li>
+			<li class="breadcrumb-item active">Details</li>
+		</ol>
+	</nav>
+	<div class="d-flex justify-content-between align-items-start">
+		<div>
+			<h1 class="mb-1">Player Details</h1>
+			<p class="text-muted mb-0">View player profile and information</p>
+		</div>
+		<div class="btn-group" role="group">
+			<a href="@Url.Action("Edit", "Players", new { id = Model.PlayerId })" class="btn btn-info btn-sm">
+				<i class="bi bi-pencil me-2"></i>Edit
+			</a>
+			<a href="@Url.Action("Delete", "Players", new { id = Model.PlayerId })" class="btn btn-danger btn-sm">
+				<i class="bi bi-trash me-2"></i>Delete
+			</a>
+		</div>
+	</div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.PlayerId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<!-- Player Details Card -->
+<div class="card border-0 shadow-sm" style="max-width: 650px;">
+	<div class="card-body p-5">
+		<!-- Photo Section -->
+		<div class="text-center mb-4">
+			<div style="width: 100px; height: 100px; background: #e9ecef; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+				<i class="bi bi-person text-muted" style="font-size: 2rem;"></i>
+			</div>
+		</div>
+
+		<!-- Player Name -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Player Name</label>
+			<p class="mb-0">@Model.PlayerName</p>
+		</div>
+
+		<!-- Team -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Team</label>
+			<p class="mb-0">@(Model.Team?.TeamName ?? "—")</p>
+		</div>
+
+		<!-- Role -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Role</label>
+			<p class="mb-0">@(Model.Role ?? "—")</p>
+		</div>
+
+		<!-- Jersey Number -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Jersey Number</label>
+			<p class="mb-0">@(Model.JerseyNumber > 0 ? Model.JerseyNumber.ToString() : "—")</p>
+		</div>
+
+		<!-- Age -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Age</label>
+			<p class="mb-0">@(Model.Age > 0 ? Model.Age.ToString() : "—")</p>
+		</div>
+
+		<!-- Nationality -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Nationality</label>
+			<p class="mb-0">@(Model.Nationality ?? "—")</p>
+		</div>
+
+		<!-- Position -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Position</label>
+			<p class="mb-0">@(Model.Position ?? "—")</p>
+		</div>
+
+		<!-- Batting Style -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Batting Style</label>
+			<p class="mb-0">@(Model.BattingStyle ?? "—")</p>
+		</div>
+
+		<!-- Bowling Style -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Bowling Style</label>
+			<p class="mb-0">@(Model.BowlingStyle ?? "—")</p>
+		</div>
+
+		<!-- Contract Value -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Contract Value</label>
+			<p class="mb-0">@(Model.ContractValue > 0 ? $"${Model.ContractValue:N2}" : "—")</p>
+		</div>
+
+		<!-- Contract Start Date -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Contract Start Date</label>
+			<p class="mb-0">@(Model.ContractStartDate != DateTime.MinValue ? Model.ContractStartDate.ToString("MMM dd, yyyy") : "—")</p>
+		</div>
+
+		<!-- Contract End Date -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Contract End Date</label>
+			<p class="mb-0">@(Model.ContractEndDate != DateTime.MinValue ? Model.ContractEndDate.ToString("MMM dd, yyyy") : "—")</p>
+		</div>
+
+		<!-- Player Status -->
+		<div class="mb-4">
+			<label class="form-label fw-bold text-muted">Player Status</label>
+			<p class="mb-0">
+				<span class="badge @(Model.PlayerStatus == "Active" ? "bg-success" : Model.PlayerStatus == "Injured" ? "bg-warning" : Model.PlayerStatus == "Retired" ? "bg-secondary" : "bg-info")">
+					@(Model.PlayerStatus ?? "—")
+				</span>
+			</p>
+		</div>
+
+		<!-- Back Button -->
+		<div class="d-grid gap-2">
+			<a href="@Url.Action("Index", "Players")" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-2"></i>Back to Players
+			</a>
+		</div>
+	</div>
 </div>

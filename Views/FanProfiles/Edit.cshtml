@@ -1,54 +1,115 @@
-@model SportsLeagueManagementSystem_CPL.Models.FanProfile
+@model FanProfile
 
 @{
-    ViewData["Title"] = "Edit";
+	ViewData["Title"] = "Edit Fan Profile";
 }
 
-<h1>Edit</h1>
-
-<h4>FanProfile</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="FanId" />
-            <div class="form-group">
-                <label asp-for="FanName" class="control-label"></label>
-                <input asp-for="FanName" class="form-control" />
-                <span asp-validation-for="FanName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="FavouriteTeamId" class="control-label"></label>
-                <input asp-for="FavouriteTeamId" class="form-control" />
-                <span asp-validation-for="FavouriteTeamId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="LoyalityPoints" class="control-label"></label>
-                <input asp-for="LoyalityPoints" class="form-control" />
-                <span asp-validation-for="LoyalityPoints" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MembershipStatus" class="control-label"></label>
-                <input asp-for="MembershipStatus" class="form-control" />
-                <span asp-validation-for="MembershipStatus" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MemberSince" class="control-label"></label>
-                <input asp-for="MemberSince" class="form-control" />
-                <span asp-validation-for="MemberSince" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "FanProfiles")" class="text-decoration-none">Fan Loyalty</a></li>
+			<li class="breadcrumb-item active">Edit</li>
+		</ol>
+	</nav>
+	<h1 class="mb-1">Edit Fan Profile</h1>
+	<p class="text-muted mb-0">Update fan information</p>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<!-- Form Card -->
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
+			<div class="card-body p-5">
+				<form asp-action="Edit" method="post" enctype="multipart/form-data" novalidate>
+					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
+						<strong>Please fix the following errors:</strong>
+						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+					</div>
+
+					<input type="hidden" asp-for="FanId" />
+
+					<!-- Fan Name -->
+					<div class="mb-3">
+						<label asp-for="FanName" class="form-label fw-bold">Fan Name *</label>
+						<input asp-for="FanName" class="form-control rounded-2" placeholder="Enter fan name" required>
+						<span asp-validation-for="FanName" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Email -->
+					<div class="mb-3">
+						<label asp-for="FanEmail" class="form-label fw-bold">Email</label>
+						<input asp-for="FanEmail" type="email" class="form-control rounded-2" placeholder="Enter email address">
+						<span asp-validation-for="FanEmail" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Phone Number -->
+					<div class="mb-3">
+						<label asp-for="FanPhoneNumber" class="form-label fw-bold">Phone Number</label>
+						<input asp-for="FanPhoneNumber" class="form-control rounded-2" placeholder="Enter phone number">
+						<span asp-validation-for="FanPhoneNumber" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Membership Level -->
+					<div class="mb-3">
+						<label asp-for="MembershipLevel" class="form-label fw-bold">Membership Level</label>
+						<select asp-for="MembershipLevel" class="form-select rounded-2">
+							<option value="Standard">Standard</option>
+							<option value="Silver">Silver</option>
+							<option value="Gold">Gold</option>
+							<option value="Platinum">Platinum</option>
+						</select>
+						<span asp-validation-for="MembershipLevel" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Membership Status -->
+					<div class="mb-3">
+						<label asp-for="MembershipStatus" class="form-label fw-bold">Membership Status</label>
+						<select asp-for="MembershipStatus" class="form-select rounded-2">
+							<option value="Active">Active</option>
+							<option value="Inactive">Inactive</option>
+							<option value="Suspended">Suspended</option>
+						</select>
+						<span asp-validation-for="MembershipStatus" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Loyalty Points -->
+					<div class="mb-3">
+						<label asp-for="LoyalityPoints" class="form-label fw-bold">Loyalty Points</label>
+						<input asp-for="LoyalityPoints" type="number" class="form-control rounded-2" placeholder="Enter loyalty points" min="0">
+						<span asp-validation-for="LoyalityPoints" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Reward Points -->
+					<div class="mb-3">
+						<label asp-for="RewardPoints" class="form-label fw-bold">Reward Points</label>
+						<input asp-for="RewardPoints" type="number" class="form-control rounded-2" placeholder="Enter reward points" min="0">
+						<span asp-validation-for="RewardPoints" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Favorite Team -->
+					<div class="mb-4">
+						<label asp-for="FavoriteTeam" class="form-label fw-bold">Favorite Team</label>
+						<input asp-for="FavoriteTeam" class="form-control rounded-2" placeholder="Enter favorite team name">
+						<span asp-validation-for="FavoriteTeam" class="text-danger d-block mt-1"></span>
+					</div>
+
+					<!-- Form Actions -->
+					<div class="d-grid gap-2 d-sm-flex">
+						<button type="submit" class="btn btn-primary rounded-2 px-4">
+							<i class="bi bi-check-circle me-2"></i>Update Fan Profile
+						</button>
+						<a href="@Url.Action("Index", "FanProfiles")" class="btn btn-secondary rounded-2 px-4">
+							<i class="bi bi-x-circle me-2"></i>Cancel
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+	<partial name="_ValidationScriptsPartial" />
 }

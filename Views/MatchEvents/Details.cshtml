@@ -1,59 +1,80 @@
-@model SportsLeagueManagementSystem_CPL.Models.MatchEvent
+@model MatchEvent
 
 @{
-    ViewData["Title"] = "Details";
+	ViewData["Title"] = "Event Details";
 }
 
-<h1>Details</h1>
-
-<div>
-    <h4>MatchEvent</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MatchId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MatchId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.EventMinute)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.EventMinute)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.EventType)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.EventType)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PlayerId)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PlayerId)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.EventDescription)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.EventDescription)
-        </dd>
-    </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Match)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Match)
-        </dd>
-    </dl>
+<!-- Page Header with Breadcrumb -->
+<div class="mb-4">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "MatchEvents")" class="text-decoration-none">Match Day</a></li>
+			<li class="breadcrumb-item active">Details</li>
+		</ol>
+	</nav>
+	<div class="d-flex justify-content-between align-items-start">
+		<div>
+			<h1 class="mb-1">Event Details</h1>
+			<p class="text-muted mb-0">View event information</p>
+		</div>
+		<div class="btn-group" role="group">
+			<a href="@Url.Action("Edit", "MatchEvents", new { id = Model.EventId })" class="btn btn-info btn-sm">
+				<i class="bi bi-pencil me-2"></i>Edit
+			</a>
+			<a href="@Url.Action("Delete", "MatchEvents", new { id = Model.EventId })" class="btn btn-danger btn-sm">
+				<i class="bi bi-trash me-2"></i>Delete
+			</a>
+		</div>
+	</div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.EventId">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+
+<!-- Event Details Card -->
+<div class="card border-0 shadow-sm" style="max-width: 650px;">
+	<div class="card-body p-5">
+		<!-- Event ID -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Event ID</label>
+			<p class="mb-0">@Model.EventId</p>
+		</div>
+
+		<!-- Match -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Match</label>
+			<p class="mb-0">@(Model.Match?.MatchDisplay ?? "—")</p>
+		</div>
+
+		<!-- Event Type -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Event Type</label>
+			<p class="mb-0">
+				<span class="badge bg-light text-dark">@(Model.EventType ?? "—")</span>
+			</p>
+		</div>
+
+		<!-- Over / Minute -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Over / Minute</label>
+			<p class="mb-0">@(Model.EventMinute > 0 ? Model.EventMinute.ToString() : "—")</p>
+		</div>
+
+		<!-- Player -->
+		<div class="mb-3">
+			<label class="form-label fw-bold text-muted">Player</label>
+			<p class="mb-0">@(Model.Player?.PlayerName ?? "—")</p>
+		</div>
+
+		<!-- Description -->
+		<div class="mb-4">
+			<label class="form-label fw-bold text-muted">Description</label>
+			<p class="mb-0">@(Model.EventDescription ?? "—")</p>
+		</div>
+
+		<!-- Back Button -->
+		<div class="d-grid gap-2">
+			<a href="@Url.Action("Index", "MatchEvents")" class="btn btn-secondary">
+				<i class="bi bi-arrow-left me-2"></i>Back to Events
+			</a>
+		</div>
+	</div>
 </div>
