@@ -15,9 +15,15 @@ public class TicketBookingsController : Controller
     }
 
     // GET: TICKETBOOKINGS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index()
     {
-        return View(await _context.TicketBookings.ToListAsync());
+        var bookings = await _context.TicketBookings
+            .Include(t => t.Match)
+                .ThenInclude(m => m.Team1)
+            .Include(t => t.Match)
+                .ThenInclude(m => m.Team2)
+            .ToListAsync();
+        return View(bookings);
     }
 
     // GET: TICKETBOOKINGS/Details/5
@@ -41,13 +47,14 @@ public class TicketBookingsController : Controller
     // GET: TICKETBOOKINGS/Create
     public IActionResult Create()
     {
-        ViewData["MatchId"] = new SelectList(
-                                  _context.Matches
-                                  .Include(m => m.Team1)
-                                  .Include(m => m.Team2)
-                                  .ToList(),
-                                  "MatchId",
-                                  "MatchDisplay");
+        ViewBag.MatchId = new SelectList(
+            _context.Matches
+                .Include(m => m.Team1)
+                .Include(m => m.Team2)
+                .Select(m => new { m.MatchId, MatchName = m.Team1.TeamName + " vs " + m.Team2.TeamName }),
+            "MatchId",
+            "MatchName");
+
         ViewBag.TicketCategory = new SelectList(new[]
         {
             "GENERAL",
@@ -82,14 +89,14 @@ public class TicketBookingsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        ViewData["MatchId"] = new SelectList(
-                              _context.Matches
-                              .Include(m => m.Team1)
-                              .Include(m => m.Team2)
-                              .ToList(),
-                              "MatchId",
-                              "MatchId",
-                              ticketbooking.MatchId);
+        ViewBag.MatchId = new SelectList(
+            _context.Matches
+                .Include(m => m.Team1)
+                .Include(m => m.Team2)
+                .Select(m => new { m.MatchId, MatchName = m.Team1.TeamName + " vs " + m.Team2.TeamName }),
+            "MatchId",
+            "MatchName",
+            ticketbooking.MatchId);
         return View(ticketbooking);
     }
 
@@ -150,13 +157,14 @@ public class TicketBookingsController : Controller
             return RedirectToAction(nameof(Index));
         }
 
-        ViewData["MatchId"] = new SelectList(_context.Matches
-                                             .Include(m => m.Team1)
-                                             .Include(m => m.Team2)
-                                             .ToList(),
-                                             "MatchId",
-                                             "MatchDisplay",
-                                             ticketbooking.MatchId);
+        ViewBag.MatchId = new SelectList(
+            _context.Matches
+                .Include(m => m.Team1)
+                .Include(m => m.Team2)
+                .Select(m => new { m.MatchId, MatchName = m.Team1.TeamName + " vs " + m.Team2.TeamName }),
+            "MatchId",
+            "MatchName",
+            ticketbooking.MatchId);
         return View(ticketbooking);
     }
 

@@ -4,90 +4,77 @@
 	ViewData["Title"] = "Match Details";
 }
 
+<style>
+	.details-card { background: #ffffff; color: #333333; }
+	.details-card .form-label { color: #333333; }
+</style>
+
 <!-- Page Header with Breadcrumb -->
 <div class="mb-4">
 	<nav aria-label="breadcrumb">
 		<ol class="breadcrumb">
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Matches")" class="text-decoration-none">Matches</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#333333">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Matches")" class="text-decoration-none" style="color:#333333">Matches</a></li>
 			<li class="breadcrumb-item active">Details</li>
 		</ol>
 	</nav>
 	<div class="d-flex justify-content-between align-items-start">
 		<div>
-			<h1 class="mb-1">Match Details</h1>
-			<p class="text-muted mb-0">View match information</p>
+			<h1 class="mb-1" style="color:#333333">Match Details</h1>
+			<p class="mb-0" style="color:#333333">View match information</p>
 		</div>
 		<div class="btn-group" role="group">
-			<a href="@Url.Action("Edit", "Matches", new { id = Model.MatchId })" class="btn btn-info btn-sm">
+			<a href="@Url.Action("Edit", "Matches", new { id = Model.MatchId })" class="btn btn-warning btn-sm">
 				<i class="bi bi-pencil me-2"></i>Edit
 			</a>
-			<a href="@Url.Action("Delete", "Matches", new { id = Model.MatchId })" class="btn btn-danger btn-sm">
-				<i class="bi bi-trash me-2"></i>Delete
+			<a href="@Url.Action("Index", "Matches")" class="btn btn-secondary btn-sm">
+				<i class="bi bi-arrow-left me-2"></i>Back
 			</a>
 		</div>
 	</div>
 </div>
 
 <!-- Match Details Card -->
-<div class="card border-0 shadow-sm" style="max-width: 650px;">
+<div class="card border-0 shadow-sm details-card" style="max-width: 650px;">
 	<div class="card-body p-5">
 		<!-- Match Title -->
 		<div class="mb-4">
-			<h3 class="fw-bold text-center">@Model.MatchDisplay</h3>
+			<h3 class="fw-bold text-center" style="color:#333333">@Model.MatchDisplay</h3>
 		</div>
 
 		<!-- Home Team -->
 		<div class="mb-3">
-			<label class="form-label fw-bold text-muted">Home Team</label>
+			<label class="form-label fw-bold">Home Team</label>
 			<p class="mb-0">@(Model.Team1?.TeamName ?? "—")</p>
 		</div>
 
 		<!-- Away Team -->
 		<div class="mb-3">
-			<label class="form-label fw-bold text-muted">Away Team</label>
+			<label class="form-label fw-bold">Away Team</label>
 			<p class="mb-0">@(Model.Team2?.TeamName ?? "—")</p>
 		</div>
 
 		<!-- Venue -->
 		<div class="mb-3">
-			<label class="form-label fw-bold text-muted">Venue</label>
+			<label class="form-label fw-bold">Venue</label>
 			<p class="mb-0">@(Model.Venue?.VenueName ?? "—")</p>
 		</div>
 
-		<!-- City -->
-		@if (Model.Venue != null)
-		{
-			<div class="mb-3">
-				<label class="form-label fw-bold text-muted">City</label>
-				<p class="mb-0">@(Model.Venue.City ?? "—")</p>
-			</div>
-		}
-
-		<!-- Venue Capacity -->
-		@if (Model.Venue != null && Model.Venue.Capacity > 0)
-		{
-			<div class="mb-3">
-				<label class="form-label fw-bold text-muted">Capacity</label>
-				<p class="mb-0">@Model.Venue.Capacity.ToString("N0")</p>
-			</div>
-		}
-
-		<!-- Match Date -->
+		<!-- Date -->
 		<div class="mb-3">
-			<label class="form-label fw-bold text-muted">Date</label>
+			<label class="form-label fw-bold">Date</label>
 			<p class="mb-0">@(Model.MatchDate != DateTime.MinValue ? Model.MatchDate.ToString("MMM dd, yyyy") : "—")</p>
 		</div>
 
-		<!-- Match Time -->
+		<!-- Time -->
 		<div class="mb-3">
-			<label class="form-label fw-bold text-muted">Time</label>
+			<label class="form-label fw-bold">Time</label>
 			<p class="mb-0">@(Model.MatchDate != DateTime.MinValue ? Model.MatchDate.ToString("HH:mm") : "—")</p>
 		</div>
 
 		<!-- Status -->
 		<div class="mb-3">
-			<label class="form-label fw-bold text-muted">Status</label>
+			<label class="form-label fw-bold">Status</label>
 			<p class="mb-0">
 				<span class="badge @(Model.Status == "Completed" ? "bg-success" : Model.Status == "Live" ? "bg-danger" : "bg-info")">
 					@Model.Status
@@ -99,7 +86,7 @@
 		@if (!string.IsNullOrEmpty(Model.Result))
 		{
 			<div class="mb-4">
-				<label class="form-label fw-bold text-muted">Result</label>
+				<label class="form-label fw-bold">Result</label>
 				<p class="mb-0">@Model.Result</p>
 			</div>
 		}

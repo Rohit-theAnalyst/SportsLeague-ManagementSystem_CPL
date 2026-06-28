@@ -7,24 +7,30 @@
 	ViewData["Title"] = "Create Player";
 }
 
+<style>
+	.players-form-page { background: #ffffff; color: #333333; }
+	.players-form-card { max-width: 650px; margin: 0 auto; }
+	input, select, textarea { color: #333333 !important; background-color: #ffffff !important; }
+</style>
+
 <!-- Page Header with Breadcrumb -->
 <div class="mb-4">
 	<nav aria-label="breadcrumb">
 		<ol class="breadcrumb">
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Players")" class="text-decoration-none">Players</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#333333">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Players")" class="text-decoration-none" style="color:#333333">Players</a></li>
 			<li class="breadcrumb-item active">Create</li>
 		</ol>
 	</nav>
-	<h1 class="mb-1">Add New Player</h1>
-	<p class="text-muted mb-0">Register a new player to a team</p>
+	<h1 class="mb-1" style="color:#333333">Add New Player</h1>
+	<p class="mb-0" style="color:#333333">Register a new player to a team</p>
 </div>
 
 <!-- Form Card -->
 <div class="row justify-content-center">
 	<div class="col-lg-7">
 		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
-			<div class="card-body p-5">
+			<div class="card-body" style="padding:30px;">
 				<form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
 					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
 						<strong>Please fix the following errors:</strong>
@@ -39,17 +45,23 @@
 					</div>
 
 					<!-- Team -->
-					<div class="mb-3">
-						<label asp-for="TeamId" class="form-label fw-bold">Team *</label>
-						<select asp-for="TeamId" class="form-select rounded-2" required>
-							<option value="">Select Team</option>
-							@foreach (var team in DbContext.Teams.OrderBy(t => t.TeamName))
-							{
-								<option value="@team.TeamId">@team.TeamName</option>
-							}
-						</select>
-						<span asp-validation-for="TeamId" class="text-danger d-block mt-1"></span>
-					</div>
+								<div class="mb-3">
+									<label asp-for="TeamId" class="form-label fw-bold">Team *</label>
+									<select asp-for="TeamId" class="form-select rounded-2" required>
+										<option value="">Select Team</option>
+										@{
+											var teams = ViewBag.Teams as SelectList;
+											if (teams != null)
+											{
+												foreach (var t in teams)
+												{
+													<option value="@t.Value">@t.Text</option>
+												}
+											}
+										}
+									</select>
+									<span asp-validation-for="TeamId" class="text-danger d-block mt-1"></span>
+								</div>
 
 					<!-- Role -->
 					<div class="mb-3">

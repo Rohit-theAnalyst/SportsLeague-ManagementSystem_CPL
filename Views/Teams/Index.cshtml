@@ -4,191 +4,186 @@
 	ViewData["Title"] = "Team Management";
 }
 
-<!-- Page Header with Breadcrumb -->
-<div class="mb-4">
-	<nav aria-label="breadcrumb">
-		<ol class="breadcrumb">
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
-			<li class="breadcrumb-item active">Teams</li>
-		</ol>
-	</nav>
-	<div class="d-flex justify-content-between align-items-start">
-		<div>
-			<h1 class="mb-2">Team Management</h1>
-			<p class="text-muted mb-0">Manage all teams, coaches and team related information</p>
+<div class="teams-page p-4">
+	<div class="container-fluid" style="padding-right: 30px;">
+	<style>
+		.teams-page { background: #ffffff; color: #1a1a2e; }
+		.stats-card { color: #ffffff; height: auto !important; min-height: unset !important; }
+		.bg-purple { background: #6f42c1; }
+		.table thead { background: #1a1a2e; color: #ffffff; }
+		.table tbody tr { background: #ffffff; color: #1a1a2e; }
+		.table.table-striped tbody tr:nth-of-type(odd) { background-color: #f8f9fa; }
+		.btn-icon { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+		/* CHANGED: Updated stats card sizing to match Players page */
+			.stats-card .card-body { padding: 8px 10px !important; min-height: unset !important; height: auto !important; display: block; }
+			.stats-card i { font-size: 1rem; }
+			.stats-card h6 { font-size: .7rem; margin: 0 !important; color: #ffffff; }
+			.stats-card h3 { margin: 0 !important; font-size: 1rem; }
+	</style>
+
+	<!-- Page Header -->
+	<div class="mb-4">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#1a1a2e">Dashboard</a></li>
+				<li class="breadcrumb-item active" style="color:#1a1a2e">Teams</li>
+			</ol>
+		</nav>
+		<div class="d-flex justify-content-between align-items-start">
+			<div>
+				<h1 class="mb-2">Team Management</h1>
+				<p class="mb-0">Manage all teams, coaches and team related information</p>
+			</div>
+			<a href="@Url.Action("Create", "Teams")" class="btn btn-primary">
+				<i class="bi bi-plus-circle me-2"></i>+ Add New Team
+			</a>
 		</div>
-		<a href="@Url.Action("Create", "Teams")" class="btn btn-primary">
-			<i class="bi bi-plus-circle me-2"></i>Add New Team
-		</a>
 	</div>
-</div>
 
-<!-- Stats Cards -->
-@{
-	int totalTeams = Model?.Count() ?? 0;
-	int totalCoaches = Model?.Count(t => !string.IsNullOrEmpty(t.CoachName)) ?? 0;
-	int totalPlayers = Model?.Sum(t => t.Players?.Count ?? 0) ?? 0;
-	int totalStadiums = Model?.Where(t => !string.IsNullOrEmpty(t.HomeGround)).Distinct().Count() ?? 0;
-}
+	<!-- Stats -->
+	@{
+		int totalTeams = Model?.Count() ?? 0;
+		int totalCoaches = Model?.Count(t => !string.IsNullOrEmpty(t.CoachName)) ?? 0;
+		int totalPlayers = Model?.Sum(t => t.Players?.Count ?? 0) ?? 0;
+		int totalStadiums = Model?.Where(t => !string.IsNullOrEmpty(t.HomeGround)).Select(t => t.HomeGround).Distinct().Count() ?? 0;
+	}
 
-<div class="row mb-4">
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-primary rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-people-fill text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Total Teams</h6>
-						<h4 class="mb-0">@totalTeams</h4>
-					</div>
+	<div class="row mb-2 g-2" style="width:100%; margin:0;">
+		<div class="col">
+			<!-- CHANGED: Added w-100 class for equal width distribution -->
+			<div class="card stats-card bg-primary border-0 shadow-sm w-100">
+				<div class="card-body">
+					<!-- CHANGED: Removed mb-1 class to match Players page -->
+					<h6>Total Teams</h6>
+					<!-- CHANGED: Removed mb-0 class to match Players page -->
+					<h3>@totalTeams</h3>
+				</div>
+			</div>
+		</div>
+		<!-- CHANGED: Fixed typo 'co' to 'col' -->
+		<div class="col">
+			<div class="card stats-card bg-success border-0 shadow-sm w-100">
+				<div class="card-body">
+					<!-- CHANGED: Removed mb-1 class to match Players page -->
+					<h6>Coaches</h6>
+					<!-- CHANGED: Removed mb-0 class to match Players page -->
+					<h3>@totalCoaches</h3>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<!-- CHANGED: Added w-100 class for equal width distribution -->
+			<div class="card stats-card bg-purple border-0 shadow-sm w-100">
+				<div class="card-body">
+					<!-- CHANGED: Removed mb-1 class to match Players page -->
+					<h6>Total Players</h6>
+					<!-- CHANGED: Removed mb-0 class to match Players page -->
+					<h3>@totalPlayers</h3>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<!-- CHANGED: Added w-100 class for equal width distribution, moved border-0 shadow-sm classes to match other cards -->
+			<div class="card stats-card border-0 shadow-sm w-100" style="background: #fd7e14;">
+				<!-- CHANGED: Removed text-white class and updated to match Players page structure -->
+				<div class="card-body">
+					<!-- CHANGED: Removed mb-1 class to match Players page -->
+					<h6>Stadiums</h6>
+					<!-- CHANGED: Removed mb-0 class to match Players page -->
+					<h3>@totalStadiums</h3>
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-success rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-person-check text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Coaches</h6>
-						<h4 class="mb-0">@totalCoaches</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-info rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-person-badge text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Total Players</h6>
-						<h4 class="mb-0">@totalPlayers</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-warning rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-geo-alt text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Stadiums</h6>
-						<h4 class="mb-0">@totalStadiums</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
 
-<!-- Search Section -->
-<div class="row mb-4">
-	<div class="col-12">
-		<div class="input-group">
-			<span class="input-group-text bg-light border-0">
-				<i class="bi bi-search"></i>
-			</span>
-			<input type="text" class="form-control border-start-0" placeholder="Search by team name..." id="searchInput">
+	<!-- Search -->
+	<div class="row mb-3">
+		<div class="col-12">
+			<div class="input-group">
+				<span class="input-group-text bg-light border-0">
+					<i class="bi bi-search"></i>
+				</span>
+				<input type="text" class="form-control border-start-0" placeholder="Search by team name..." id="searchInput">
+			</div>
 		</div>
 	</div>
-</div>
 
-<!-- Teams Table -->
-<div class="card border-0 shadow-sm">
-	<div class="table-responsive">
-		<table class="table table-hover mb-0">
-			<thead class="table-light">
-				<tr>
-					<th style="width: 5%">#</th>
-					<th style="width: 10%">Logo</th>
-					<th style="width: 15%">Team Name</th>
-					<th style="width: 12%">Coach</th>
-					<th style="width: 12%">Captain</th>
-					<th style="width: 15%">Home Ground</th>
-					<th style="width: 8%">Players</th>
-					<th style="width: 13%">Actions</th>
-				</tr>
-			</thead>
-			<tbody>
-				@if (Model != null && Model.Any())
-				{
-					int rowNum = 1;
-					@foreach (var team in Model)
+	<!-- Table -->
+	<div class="card border-0 shadow-sm w-100">
+		<div class="table-responsive">
+			<table class="table table-hover table-striped mb-0">
+				<thead>
+					<tr>
+						<th style="width:5%">#</th>
+						<th style="width:10%">Logo</th>
+						<th style="width:20%">Team Name</th>
+						<th style="width:15%">Coach</th>
+						<th style="width:15%">Captain</th>
+						<th style="width:15%">Home Ground</th>
+						<th style="width:6%">Players</th>
+						<th style="width:14%">Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model != null && Model.Any())
+					{
+						int i = 1;
+						foreach (var team in Model)
+						{
+							<tr>
+								<td>@i</td>
+								<td>
+									@if (!string.IsNullOrEmpty(team.Logo))
+									{
+										<img src="@team.Logo" alt="@team.TeamName" style="width:40px;height:40px;border-radius:4px;object-fit:cover;" />
+									}
+									else if (!string.IsNullOrEmpty(team.TeamLogo))
+									{
+										<img src="@team.TeamLogo" alt="@team.TeamName" style="width:40px;height:40px;border-radius:4px;object-fit:cover;" />
+									}
+									else
+									{
+										<div style="width:40px;height:40px;background:#e9ecef;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+											<i class="bi bi-image text-muted"></i>
+										</div>
+									}
+								</td>
+								<td><strong>@team.TeamName</strong></td>
+								<td>@(team.CoachName ?? "—")</td>
+								<td>@(team.CaptainName ?? "—")</td>
+								<td>@(team.HomeGround ?? "—")</td>
+								<td><span class="badge bg-light text-dark">@(team.Players?.Count ?? 0)</span></td>
+								<td>
+									<a href="@Url.Action("Details", "Teams", new { id = team.TeamId })" class="btn btn-sm btn-primary btn-icon" title="View">
+										<i class="bi bi-eye"></i>
+									</a>
+									<a href="@Url.Action("Edit", "Teams", new { id = team.TeamId })" class="btn btn-sm btn-success btn-icon ms-1" title="Edit">
+										<i class="bi bi-pencil"></i>
+									</a>
+									<a href="@Url.Action("Delete", "Teams", new { id = team.TeamId })" class="btn btn-sm btn-danger btn-icon ms-1" title="Delete">
+										<i class="bi bi-trash"></i>
+									</a>
+								</td>
+							</tr>
+							i++;
+						}
+					}
+					else
 					{
 						<tr>
-							<td>@rowNum</td>
-							<td>
-								@if (!string.IsNullOrEmpty(team.Logo))
-								{
-									<img src="@team.Logo" alt="@team.TeamName" style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
-								}
-								else if (!string.IsNullOrEmpty(team.TeamLogo))
-								{
-									<img src="@team.TeamLogo" alt="@team.TeamName" style="width: 40px; height: 40px; border-radius: 4px; object-fit: cover;">
-								}
-								else
-								{
-									<div style="width: 40px; height: 40px; background: #e9ecef; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
-										<i class="bi bi-image text-muted"></i>
-									</div>
-								}
-							</td>
-							<td><strong>@team.TeamName</strong></td>
-							<td>@(team.CoachName ?? "—")</td>
-							<td>@(team.CaptainName ?? "—")</td>
-							<td>@(team.HomeGround ?? "—")</td>
-							<td>
-								<span class="badge bg-light text-dark">@(team.Players?.Count ?? 0)</span>
-							</td>
-							<td>
-								<a href="@Url.Action("Details", "Teams", new { id = team.TeamId })" class="btn btn-sm btn-primary" title="View">
-									<i class="bi bi-eye"></i>
-								</a>
-								<a href="@Url.Action("Edit", "Teams", new { id = team.TeamId })" class="btn btn-sm btn-info" title="Edit">
-									<i class="bi bi-pencil"></i>
-								</a>
-								<a href="@Url.Action("Delete", "Teams", new { id = team.TeamId })" class="btn btn-sm btn-danger" title="Delete">
-									<i class="bi bi-trash"></i>
-								</a>
+							<td colspan="8" class="text-center py-4 text-muted">
+								<i class="bi bi-inbox" style="font-size:2rem"></i>
+								<p class="mt-2">No teams found</p>
 							</td>
 						</tr>
-						rowNum++;
 					}
-				}
-				else
-				{
-					<tr>
-						<td colspan="8" class="text-center py-4 text-muted">
-							<i class="bi bi-inbox" style="font-size: 2rem;"></i>
-							<p class="mt-2">No teams found</p>
-						</td>
-					</tr>
-				}
-			</tbody>
-		</table>
+				</tbody>
+			</table>
+		</div>
 	</div>
+
 </div>
+    </div>
 
 @section Scripts {
 	<script>

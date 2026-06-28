@@ -15,10 +15,19 @@ public class PlayersController : Controller
     }
 
     // GET: PLAYERS
-    public async Task<IActionResult> Index()    
+    public async Task<IActionResult> Index(int? teamId)
     {
-        return View(await _context.Players.Include(p => p.Team)
-                                 .ToListAsync());
+        // Pass teams list for filter dropdown
+        ViewBag.Teams = new SelectList(_context.Teams, "TeamId", "TeamName");
+        ViewBag.SelectedTeamId = teamId;
+
+        var query = _context.Players.Include(p => p.Team).AsQueryable();
+        if (teamId.HasValue)
+        {
+            query = query.Where(p => p.TeamId == teamId.Value);
+        }
+
+        return View(await query.ToListAsync());
     }
 
     // GET: PLAYERS/Details/5
@@ -43,9 +52,7 @@ public class PlayersController : Controller
     // GET: PLAYERS/Create
     public IActionResult Create()
     {
-        ViewData["TeamId"] = new SelectList(_context.Teams,
-                                                  "TeamId",
-                                                  "TeamName");
+        ViewBag.Teams = new SelectList(_context.Teams, "TeamId", "TeamName");
         ViewData["Position"] = new SelectList(new[]
    {
        "Batsman",
@@ -72,7 +79,7 @@ public class PlayersController : Controller
        "Suspended",
        "Retired"
    });
-        
+
         return View();
     }
 
@@ -81,7 +88,7 @@ public class PlayersController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("PlayerId,TeamId,PlayerName,Age,Nationality,JerseyNumber,Position,BattingStyle,BowlingStyle,ContractValue,ContractStartDate,ContractEndDate,PlayerStatus")] Player player)
+    public async Task<IActionResult> Create([Bind("PlayerId,TeamId,PlayerName,Age,Nationality,JerseyNumber,Position,Role,BattingStyle,BowlingStyle,ContractValue,ContractStartDate,ContractEndDate,PlayerStatus")] Player player)
     {
         if (ModelState.IsValid)
         {
@@ -89,10 +96,7 @@ public class PlayersController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        ViewData["TeamId"] = new SelectList(_context.Teams,
-                                               "TeamId",
-                                               "TeamName",
-                                               player.TeamId);
+        ViewBag.Teams = new SelectList(_context.Teams, "TeamId", "TeamName", player.TeamId);
 
         return View(player);
     }
@@ -110,7 +114,7 @@ public class PlayersController : Controller
         {
             return NotFound();
         }
-        ViewData["TeamId"] = new SelectList(_context.Teams,
+        ViewBag.Teams = new SelectList(_context.Teams,
                                             "TeamId",
                                             "TeamName",
                                             player.TeamId);
@@ -123,7 +127,7 @@ public class PlayersController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("PlayerId,TeamId,PlayerName,Position,JerseyNumber,PlayerStatus")] Player player)
+    public async Task<IActionResult> Edit(int? id, [Bind("PlayerId,TeamId,PlayerName,Age,Nationality,JerseyNumber,Position,Role,BattingStyle,BowlingStyle,ContractValue,ContractStartDate,ContractEndDate,PlayerStatus")] Player player)
     {
         if (id != player.PlayerId)
         {
@@ -150,7 +154,7 @@ public class PlayersController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
-        ViewData["TeamId"] = new SelectList(_context.Teams,
+        ViewBag.Teams = new SelectList(_context.Teams,
                                           "TeamId",
                                           "TeamName",
                                           player.TeamId);

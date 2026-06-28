@@ -7,53 +7,82 @@
 	ViewData["Title"] = "Edit Match";
 }
 
+<style>
+	.matches-form { background: #ffffff; color: #333333; }
+	.matches-card { max-width: 650px; margin: 0 auto; }
+	input, select, textarea { color: #333333 !important; background-color: #ffffff !important; }
+</style>
+
 <!-- Page Header with Breadcrumb -->
 <div class="mb-4">
 	<nav aria-label="breadcrumb">
 		<ol class="breadcrumb">
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Matches")" class="text-decoration-none">Matches</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#333333">Dashboard</a></li>
+			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Matches")" class="text-decoration-none" style="color:#333333">Matches</a></li>
 			<li class="breadcrumb-item active">Edit</li>
 		</ol>
 	</nav>
-	<h1 class="mb-1">Edit Match</h1>
-	<p class="text-muted mb-0">Update match information</p>
+	<h1 class="mb-1" style="color:#333333">Edit Match</h1>
+	<p class="mb-0" style="color:#333333">Update match information</p>
 </div>
 
 <!-- Form Card -->
 <div class="row justify-content-center">
 	<div class="col-lg-7">
 		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
-			<div class="card-body p-5">
+			<div class="card-body" style="padding:30px;">
 				<form asp-action="Edit" method="post" enctype="multipart/form-data" novalidate>
-					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
-						<strong>Please fix the following errors:</strong>
-						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-					</div>
+					<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
 					<input type="hidden" asp-for="MatchId" />
 
-					<!-- Team 1 -->
+					<!-- Home Team -->
 					<div class="mb-3">
-						<label asp-for="Team1Id" class="form-label fw-bold">Home Team *</label>
-						<select asp-for="Team1Id" class="form-select rounded-2" required>
+						<label class="form-label fw-bold" for="HomeTeam">Home Team *</label>
+						<select id="HomeTeam" name="Team1Id" class="form-select rounded-2" required>
 							<option value="">Select Home Team</option>
-							@foreach (var team in DbContext.Teams.OrderBy(t => t.TeamName))
-							{
-								<option value="@team.TeamId" selected="@(team.TeamId == Model.Team1Id)">@team.TeamName</option>
+							@{
+								var teams = ViewBag.HomeTeamId as SelectList;
+								if (teams != null)
+								{
+									foreach (var t in teams)
+									{
+										@if (t.Value == Model.Team1Id.ToString())
+										{
+											<option value="@t.Value" selected>@t.Text</option>
+										}
+										else
+										{
+											<option value="@t.Value">@t.Text</option>
+										}
+									}
+								}
 							}
 						</select>
 						<span asp-validation-for="Team1Id" class="text-danger d-block mt-1"></span>
 					</div>
 
-					<!-- Team 2 -->
+					<!-- Away Team -->
 					<div class="mb-3">
-						<label asp-for="Team2Id" class="form-label fw-bold">Away Team *</label>
-						<select asp-for="Team2Id" class="form-select rounded-2" required>
+						<label class="form-label fw-bold" for="AwayTeam">Away Team *</label>
+						<select id="AwayTeam" name="Team2Id" class="form-select rounded-2" required>
 							<option value="">Select Away Team</option>
-							@foreach (var team in DbContext.Teams.OrderBy(t => t.TeamName))
-							{
-								<option value="@team.TeamId" selected="@(team.TeamId == Model.Team2Id)">@team.TeamName</option>
+							@{
+								var teams2 = ViewBag.AwayTeamId as SelectList;
+								if (teams2 != null)
+								{
+									foreach (var t in teams2)
+									{
+										@if (t.Value == Model.Team2Id.ToString())
+										{
+											<option value="@t.Value" selected>@t.Text</option>
+										}
+										else
+										{
+											<option value="@t.Value">@t.Text</option>
+										}
+									}
+								}
 							}
 						</select>
 						<span asp-validation-for="Team2Id" class="text-danger d-block mt-1"></span>
@@ -61,22 +90,40 @@
 
 					<!-- Venue -->
 					<div class="mb-3">
-						<label asp-for="VenueId" class="form-label fw-bold">Venue *</label>
-						<select asp-for="VenueId" class="form-select rounded-2" required>
+						<label class="form-label fw-bold" for="Venue">Venue *</label>
+						<select id="Venue" name="VenueId" class="form-select rounded-2" required>
 							<option value="">Select Venue</option>
-							@foreach (var venue in DbContext.Venues.OrderBy(v => v.VenueName))
-							{
-								<option value="@venue.VenueId" selected="@(venue.VenueId == Model.VenueId)">@venue.VenueName (@venue.City)</option>
+							@{
+								var venues = ViewBag.VenueId as SelectList;
+								if (venues != null)
+								{
+									foreach (var v in venues)
+									{
+										@if (v.Value == Model.VenueId.ToString())
+										{
+											<option value="@v.Value" selected>@v.Text</option>
+										}
+										else
+										{
+											<option value="@v.Value">@v.Text</option>
+										}
+									}
+								}
 							}
 						</select>
 						<span asp-validation-for="VenueId" class="text-danger d-block mt-1"></span>
 					</div>
 
-					<!-- Match Date -->
-					<div class="mb-3">
-						<label asp-for="MatchDate" class="form-label fw-bold">Match Date & Time *</label>
-						<input asp-for="MatchDate" type="datetime-local" class="form-control rounded-2" required>
-						<span asp-validation-for="MatchDate" class="text-danger d-block mt-1"></span>
+					<!-- Match Date & Time -->
+					<div class="row mb-3">
+						<div class="col-md-6 mb-3 mb-md-0">
+							<label class="form-label fw-bold">Match Date</label>
+							<input type="date" name="MatchDateOnly" value="@(Model.MatchDate != DateTime.MinValue ? Model.MatchDate.ToString("yyyy-MM-dd") : "")" class="form-control rounded-2" />
+						</div>
+						<div class="col-md-6">
+							<label class="form-label fw-bold">Match Time</label>
+							<input type="time" name="MatchTimeOnly" value="@(Model.MatchDate != DateTime.MinValue ? Model.MatchDate.ToString("HH:mm") : "")" class="form-control rounded-2" />
+						</div>
 					</div>
 
 					<!-- Status -->
@@ -99,12 +146,8 @@
 
 					<!-- Form Actions -->
 					<div class="d-grid gap-2 d-sm-flex">
-						<button type="submit" class="btn btn-primary rounded-2 px-4">
-							<i class="bi bi-check-circle me-2"></i>Update Match
-						</button>
-						<a href="@Url.Action("Index", "Matches")" class="btn btn-secondary rounded-2 px-4">
-							<i class="bi bi-x-circle me-2"></i>Cancel
-						</a>
+						<button type="submit" class="btn btn-primary rounded-2 px-4">Update Match</button>
+						<a href="@Url.Action("Index", "Matches")" class="btn btn-secondary rounded-2 px-4">Back</a>
 					</div>
 				</form>
 			</div>

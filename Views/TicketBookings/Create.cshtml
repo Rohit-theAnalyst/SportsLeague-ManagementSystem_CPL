@@ -23,22 +23,31 @@
 <!-- Form Card -->
 <div class="row justify-content-center">
 	<div class="col-lg-7">
-		<div class="card border-0 shadow-sm" style="max-width: 650px; margin: 0 auto;">
-			<div class="card-body p-5">
-				<form asp-action="Create" method="post" enctype="multipart/form-data" novalidate>
-					<div asp-validation-summary="ModelOnly" class="alert alert-danger alert-dismissible fade show" role="alert">
-						<strong>Please fix the following errors:</strong>
-						<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-					</div>
+		<div class="card border-0 shadow-sm create-card" style="max-width: 650px; margin: 0 auto; background:#ffffff;">
+			<div class="card-body" style="padding:30px; background:#ffffff;">
+				<form asp-action="Create" method="post">
+					<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+					<style>
+						.create-card { background: #ffffff !important; }
+						.create-card .form-label { color: #333333 !important; font-weight:600; }
+						.create-card input, .create-card select, .create-card textarea { background-color: #ffffff !important; color: #333333 !important; border: 1px solid #ced4da; }
+						.create-card ::placeholder { color: #6c757d; }
+					</style>
 
 					<!-- Match -->
 					<div class="mb-3">
-						<label asp-for="MatchId" class="form-label fw-bold">Match *</label>
-						<select asp-for="MatchId" class="form-select rounded-2" required>
+						<label class="form-label fw-bold" for="Match">Match *</label>
+						<select id="Match" name="MatchId" class="form-select rounded-2" required>
 							<option value="">Select Match</option>
-							@foreach (var match in DbContext.Matches.Include(m => m.Team1).Include(m => m.Team2).OrderBy(m => m.MatchDate))
-							{
-								<option value="@match.MatchId">@match.Team1?.TeamName vs @match.Team2?.TeamName - @match.MatchDate.ToString("MMM dd, yyyy")</option>
+							@{
+								var matches = ViewBag.MatchId as SelectList;
+								if (matches != null)
+								{
+									foreach (var m in matches)
+									{
+										<option value="@m.Value">@m.Text</option>
+									}
+								}
 							}
 						</select>
 						<span asp-validation-for="MatchId" class="text-danger d-block mt-1"></span>
@@ -60,35 +69,35 @@
 
 					<!-- Ticket Category -->
 					<div class="mb-3">
-						<label asp-for="TicketCategory" class="form-label fw-bold">Ticket Category *</label>
-						<select asp-for="TicketCategory" class="form-select rounded-2" required>
+						<label class="form-label fw-bold" for="category">Ticket Category *</label>
+						<select id="category" name="TicketCategory" class="form-select rounded-2" required>
 							<option value="">Select Category</option>
 							<option value="General">General</option>
 							<option value="Premium">Premium</option>
 							<option value="VIP">VIP</option>
-							<option value="Family Pack">Family Pack</option>
+							<option value="Box">Box</option>
 						</select>
 						<span asp-validation-for="TicketCategory" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Number of Tickets -->
 					<div class="mb-3">
-						<label asp-for="NumberOfTickets" class="form-label fw-bold">Number of Tickets *</label>
-						<input asp-for="NumberOfTickets" type="number" class="form-control rounded-2" placeholder="Enter number of tickets" min="1" required>
+						<label class="form-label fw-bold" for="numberOfTickets">Number of Tickets *</label>
+						<input id="numberOfTickets" name="NumberOfTickets" type="number" class="form-control rounded-2" placeholder="Enter number of tickets" min="1" required>
 						<span asp-validation-for="NumberOfTickets" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Price Per Ticket -->
 					<div class="mb-3">
-						<label asp-for="PricePerTicket" class="form-label fw-bold">Price Per Ticket</label>
-						<input asp-for="PricePerTicket" type="number" step="0.01" class="form-control rounded-2" placeholder="Enter price per ticket" min="0">
+						<label class="form-label fw-bold" for="pricePerTicket">Price Per Ticket</label>
+						<input id="pricePerTicket" name="PricePerTicket" type="text" class="form-control rounded-2" readonly>
 						<span asp-validation-for="PricePerTicket" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Total Price -->
 					<div class="mb-3">
-						<label asp-for="TotalPrice" class="form-label fw-bold">Total Price</label>
-						<input asp-for="TotalPrice" type="number" step="0.01" class="form-control rounded-2" placeholder="Enter total price" min="0">
+						<label class="form-label fw-bold" for="totalPrice">Total Price</label>
+						<input id="totalPrice" name="TotalPrice" type="text" class="form-control rounded-2" readonly>
 						<span asp-validation-for="TotalPrice" class="text-danger d-block mt-1"></span>
 					</div>
 
@@ -111,13 +120,9 @@
 					</div>
 
 					<!-- Form Actions -->
-					<div class="d-grid gap-2 d-sm-flex">
-						<button type="submit" class="btn btn-primary rounded-2 px-4">
-							<i class="bi bi-check-circle me-2"></i>Create Booking
-						</button>
-						<a href="@Url.Action("Index", "TicketBookings")" class="btn btn-secondary rounded-2 px-4">
-							<i class="bi bi-x-circle me-2"></i>Cancel
-						</a>
+					<div class="d-flex gap-2">
+						<button type="submit" class="btn btn-primary">Create Booking</button>
+						<a href="@Url.Action("Index", "TicketBookings")" class="btn btn-secondary">Back</a>
 					</div>
 				</form>
 			</div>
@@ -127,4 +132,25 @@
 
 @section Scripts {
 	<partial name="_ValidationScriptsPartial" />
+	<script>
+		const prices = { 'General': 500, 'Premium': 1500, 'VIP': 3000, 'Box': 5000 };
+		function calculate() {
+			const catEl = document.getElementById('category');
+			const numEl = document.getElementById('numberOfTickets');
+			const priceEl = document.getElementById('pricePerTicket');
+			const totalEl = document.getElementById('totalPrice');
+			const cat = catEl ? catEl.value : '';
+			const num = parseInt(numEl ? numEl.value : '0') || 0;
+			const price = prices[cat] || 0;
+			if (priceEl) priceEl.value = '₹' + price.toFixed(2);
+			if (totalEl) totalEl.value = '₹' + (price * num).toFixed(2);
+		}
+		document.addEventListener('DOMContentLoaded', function() {
+			var cat = document.getElementById('category');
+			var num = document.getElementById('numberOfTickets');
+			if (cat) cat.addEventListener('change', calculate);
+			if (num) num.addEventListener('input', calculate);
+			calculate();
+		});
+	</script>
 }

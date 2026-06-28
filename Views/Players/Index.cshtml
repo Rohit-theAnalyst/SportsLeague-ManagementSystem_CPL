@@ -4,182 +4,182 @@
 	ViewData["Title"] = "Player Management";
 }
 
-<!-- Page Header with Breadcrumb -->
-<div class="mb-4">
-	<nav aria-label="breadcrumb">
-		<ol class="breadcrumb">
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
-			<li class="breadcrumb-item active">Players</li>
-		</ol>
-	</nav>
-	<div class="d-flex justify-content-between align-items-start">
-		<div>
-			<h1 class="mb-2">Player Management</h1>
-			<p class="text-muted mb-0">Manage all players, profiles and contract details</p>
+<div class="players-page" style="padding:15px;">
+	<div class="container-fluid">
+		<style>
+			.players-page { background: #ffffff; color: #333333; }
+			.stats-card { height: auto !important; min-height: unset !important; }
+			.stats-card .card-body { padding: 8px 10px !important; min-height: unset !important; height: auto !important; display: block; }
+			.stats-card h6 { font-size: .7rem; margin: 0 !important; color: #ffffff; }
+			.stats-card h3 { font-size: 1rem; margin: 0 !important; color: #ffffff; }
+			.table thead { background: #1a1a2e; color: #ffffff; }
+			.table tbody tr { background: #ffffff; color: #333333; }
+			.table.table-striped tbody tr:nth-of-type(odd) { background-color: #f8f9fa; }
+			input, select, textarea { color: #333333 !important; background-color: #ffffff !important; }
+		</style>
+
+		<!-- Page Header -->
+		<div class="mb-4">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#333333">Dashboard</a></li>
+					<li class="breadcrumb-item active" style="color:#333333">Players</li>
+				</ol>
+			</nav>
+			<div class="d-flex justify-content-between align-items-center">
+				<div>
+					<h1 class="mb-2" style="color:#333333">Player Management</h1>
+					<p class="mb-0" style="color:#333333">Manage all players, profiles and contract details</p>
+				</div>
+				<a href="@Url.Action("Create", "Players")" class="btn btn-primary">
+					<i class="bi bi-plus-circle me-2"></i>+ Add New Player
+				</a>
+			</div>
 		</div>
-		<a href="@Url.Action("Create", "Players")" class="btn btn-primary">
-			<i class="bi bi-plus-circle me-2"></i>Add New Player
-		</a>
-	</div>
-</div>
 
-<!-- Stats Cards -->
-@{
-	int totalPlayers = Model?.Count() ?? 0;
-	int totalBatsmen = Model?.Count(p => p.Role == "Batsman") ?? 0;
-	int totalBowlers = Model?.Count(p => p.Role == "Bowler") ?? 0;
-	int totalAllrounders = Model?.Count(p => p.Role == "All-rounder") ?? 0;
-}
+		<!-- Stats -->
+		@{
+			int totalPlayers = Model?.Count() ?? 0;
+			int totalBatsmen = Model?.Count(p => p.Role == "Batsman" ) ?? 0;
+			int totalBowlers = Model?.Count(p => p.Role == "Bowler") ?? 0;
+			int totalAllrounders = Model?.Count(p => p.Role == "All Rounder") ?? 0;
+		}
 
-<div class="row mb-4">
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-primary rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-people-fill text-white"></i>
-						</div>
+		<div class="row mb-2 g-2" style="width:100%; margin:0;">
+			<div class="col">
+				<div class="card stats-card bg-primary border-0 shadow-sm w-100">
+					<div class="card-body">
+						<h6>Total Players</h6>
+						<h3>@totalPlayers</h3>
 					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Total Players</h6>
-						<h4 class="mb-0">@totalPlayers</h4>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card stats-card bg-success border-0 shadow-sm w-100">
+					<div class="card-body">
+						<h6>Batsmen</h6>
+						<h3>@totalBatsmen</h3>
+					</div>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card stats-card bg-warning border-0 shadow-sm w-100">
+					<div class="card-body">
+						<h6>Bowlers</h6>
+						<h3>@totalBowlers</h3>
+					</div>
+				</div>
+			</div>
+			<div class="col">
+				<div class="card stats-card bg-info border-0 shadow-sm w-100">
+					<div class="card-body">
+						<h6>All Rounders</h6>
+						<h3>@totalAllrounders</h3>
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-success rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-play-circle text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Batsmen</h6>
-						<h4 class="mb-0">@totalBatsmen</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-warning rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-arrow-repeat text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Bowlers</h6>
-						<h4 class="mb-0">@totalBowlers</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-info rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-star text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">All Rounders</h6>
-						<h4 class="mb-0">@totalAllrounders</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
 
-<!-- Search Section -->
-<div class="row mb-4">
-	<div class="col-12">
-		<div class="input-group">
-			<span class="input-group-text bg-light border-0">
-				<i class="bi bi-search"></i>
-			</span>
-			<input type="text" class="form-control border-start-0" placeholder="Search by player name..." id="searchInput">
-		</div>
-	</div>
-</div>
-
-<!-- Players Table -->
-<div class="card border-0 shadow-sm">
-	<div class="table-responsive">
-		<table class="table table-hover mb-0">
-			<thead class="table-light">
-				<tr>
-					<th style="width: 5%">#</th>
-					<th style="width: 10%">Photo</th>
-					<th style="width: 15%">Player Name</th>
-					<th style="width: 12%">Team</th>
-					<th style="width: 10%">Role</th>
-					<th style="width: 8%">Jersey No.</th>
-					<th style="width: 12%">Status</th>
-					<th style="width: 18%">Actions</th>
-				</tr>
-			</thead>
-			<tbody>
-				@if (Model != null && Model.Any())
-				{
-					int rowNum = 1;
-					@foreach (var player in Model)
-					{
-						<tr>
-							<td>@rowNum</td>
-							<td>
-								<div style="width: 40px; height: 40px; background: #e9ecef; border-radius: 4px; display: flex; align-items: center; justify-content: center;">
-									<i class="bi bi-person text-muted"></i>
-								</div>
-							</td>
-							<td><strong>@player.PlayerName</strong></td>
-							<td>@(player.Team?.TeamName ?? "—")</td>
-							<td>
-								<span class="badge bg-light text-dark">@(player.Role ?? "—")</span>
-							</td>
-							<td>@(player.JerseyNumber > 0 ? player.JerseyNumber.ToString() : "—")</td>
-							<td>
-								<span class="badge @(player.PlayerStatus == "Active" ? "bg-success" : player.PlayerStatus == "Injured" ? "bg-warning" : player.PlayerStatus == "Retired" ? "bg-secondary" : "bg-info")">
-									@(player.PlayerStatus ?? "—")
-								</span>
-							</td>
-							<td>
-								<a href="@Url.Action("Details", "Players", new { id = player.PlayerId })" class="btn btn-sm btn-primary" title="View">
-									<i class="bi bi-eye"></i>
-								</a>
-								<a href="@Url.Action("Edit", "Players", new { id = player.PlayerId })" class="btn btn-sm btn-info" title="Edit">
-									<i class="bi bi-pencil"></i>
-								</a>
-								<a href="@Url.Action("Delete", "Players", new { id = player.PlayerId })" class="btn btn-sm btn-danger" title="Delete">
-									<i class="bi bi-trash"></i>
-								</a>
-							</td>
-						</tr>
-						rowNum++;
+		<!-- Filters Row -->
+		<div class="row mb-3">
+			<div class="col-md-6">
+				<select id="teamFilter" class="form-select rounded-2">
+					<option value="">All Teams</option>
+					@{
+						var teams = ViewBag.Teams as SelectList;
+						if (teams != null)
+						{
+							foreach (var t in teams)
+							{
+								if (ViewBag.SelectedTeamId != null && ViewBag.SelectedTeamId.ToString() == t.Value)
+								{
+									<option value="@t.Value" selected>@t.Text</option>
+								}
+								else
+								{
+									<option value="@t.Value">@t.Text</option>
+								}
+							}
+						}
 					}
-				}
-				else
-				{
-					<tr>
-						<td colspan="8" class="text-center py-4 text-muted">
-							<i class="bi bi-inbox" style="font-size: 2rem;"></i>
-							<p class="mt-2">No players found</p>
-						</td>
-					</tr>
-				}
-			</tbody>
-		</table>
+				</select>
+			</div>
+			<div class="col-md-6">
+				<div class="input-group">
+					<span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
+					<input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search by player name..." />
+				</div>
+			</div>
+		</div>
+
+		<!-- Table -->
+		<div class="card border-0 shadow-sm w-100">
+			<div class="table-responsive">
+				<table class="table table-hover table-striped mb-0 w-100">
+					<thead>
+						<tr>
+							<th style="width:5%">#</th>
+							<th style="width:10%">Photo</th>
+							<th style="width:20%">Player Name</th>
+							<th style="width:15%">Team</th>
+							<th style="width:10%">Role</th>
+							<th style="width:8%">Jersey No.</th>
+							<th style="width:12%">Status</th>
+							<th style="width:20%">Actions</th>
+						</tr>
+					</thead>
+					<tbody>
+						@if (Model != null && Model.Any())
+						{
+							int rowNum = 1;
+							foreach (var player in Model)
+							{
+								<tr>
+									<td>@rowNum</td>
+									<td>
+										@if (!string.IsNullOrEmpty(player.PlayerName))
+										{
+											<div style="width:40px;height:40px;background:#e9ecef;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+												<i class="bi bi-person text-muted"></i>
+											</div>
+										}
+										else
+										{
+											<div style="width:40px;height:40px;background:#e9ecef;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+												<i class="bi bi-person text-muted"></i>
+											</div>
+										}
+									</td>
+									<td><strong>@player.PlayerName</strong></td>
+									<td>@(player.Team?.TeamName ?? "—")</td>
+									<td><span class="badge bg-light text-dark">@(player.Role ?? "—")</span></td>
+									<td>@(player.JerseyNumber > 0 ? player.JerseyNumber.ToString() : "—")</td>
+									<td>
+										<span class="badge @(player.PlayerStatus == "Active" ? "bg-success" : "bg-secondary")">@(player.PlayerStatus ?? "—")</span>
+									</td>
+									<td>
+										<a href="@Url.Action("Details", "Players", new { id = player.PlayerId })" class="btn btn-sm btn-primary btn-icon" title="View"><i class="bi bi-eye"></i></a>
+										<a href="@Url.Action("Edit", "Players", new { id = player.PlayerId })" class="btn btn-sm btn-success btn-icon ms-1" title="Edit"><i class="bi bi-pencil"></i></a>
+										<a href="@Url.Action("Delete", "Players", new { id = player.PlayerId })" class="btn btn-sm btn-danger btn-icon ms-1" title="Delete"><i class="bi bi-trash"></i></a>
+									</td>
+								</tr>
+								rowNum++;
+							}
+						}
+						else
+						{
+							<tr>
+								<td colspan="8" class="text-center py-4 text-muted">
+									<i class="bi bi-inbox" style="font-size:2rem"></i>
+									<p class="mt-2">No players found</p>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+
 	</div>
 </div>
 
@@ -192,6 +192,17 @@
 				const text = row.textContent.toLowerCase();
 				row.style.display = text.includes(searchTerm) ? '' : 'none';
 			});
+		});
+
+		document.getElementById('teamFilter').addEventListener('change', function() {
+			const teamId = this.value;
+			const url = new URL(window.location.href);
+			if (teamId) {
+				url.searchParams.set('teamId', teamId);
+			} else {
+				url.searchParams.delete('teamId');
+			}
+			window.location.href = url.toString();
 		});
 	</script>
 }

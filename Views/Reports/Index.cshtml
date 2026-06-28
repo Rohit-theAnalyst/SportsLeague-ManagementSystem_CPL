@@ -1,27 +1,43 @@
 @{
-	ViewData["Title"] = "Reports";
+	ViewData["Title"] = "Reports & Analytics";
 }
 
-<div class="row mb-4">
-	<div class="col-12">
-		<h1 class="text-white fw-bold mb-2">
-			<i class="bi bi-graph-up me-2"></i>Reports & Analytics
-		</h1>
-		<p class="text-light">View comprehensive league statistics and reports</p>
-	</div>
-</div>
+<div class="reports-page" style="width:100%;padding:20px;">
+	<div class="container-fluid">
+		<style>
+			.reports-page { background: #ffffff; color: #333333; width: 100vw !important; max-width: 100% !important; overflow-x: hidden; box-sizing: border-box; }
+			.reports-page .card { background: #ffffff; border: 1px solid #e9ecef; }
+			.reports-page .card-header { background: #ffffff; border-bottom: 1px solid #e9ecef; }
+			.reports-page input, .reports-page select, .reports-page textarea { color: #333333 !important; background-color: #ffffff !important; }
+			.reports-page .form-label { color: #333333; }
+			.reports-page .form-check-label { color: #333333; }
+		</style>
+
+		<!-- Page Header -->
+		<div class="mb-4">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#333333">Dashboard</a></li>
+					<li class="breadcrumb-item active" style="color:#333333">Reports</li>
+				</ol>
+			</nav>
+			<h1 class="mb-2" style="color:#333333">Reports & Analytics</h1>
+			<p class="mb-0" style="color:#333333">View and generate reports for CPL league activities</p>
+		</div>
+
+		<!-- Report Cards -->
 
 <!-- Report Cards -->
 <div class="row mb-4">
 	<div class="col-lg-6 mb-3">
-		<div class="card">
+		<div class="card shadow-sm">
 			<div class="card-header">
-				<h5 class="mb-0">
+				<h5 class="mb-0" style="color:#333333">
 					<i class="bi bi-people-fill me-2"></i>Teams Report
 				</h5>
 			</div>
 			<div class="card-body">
-				<p class="text-light mb-3">Summary of all teams, their performance, and statistics</p>
+				<p class="mb-3" style="color:#666666">Summary of all teams, their performance, and statistics</p>
 				<div class="d-flex gap-2">
 					<button class="btn btn-sm btn-primary rounded-3">
 						<i class="bi bi-file-pdf me-1"></i>PDF
@@ -38,14 +54,14 @@
 	</div>
 
 	<div class="col-lg-6 mb-3">
-		<div class="card">
+		<div class="card shadow-sm">
 			<div class="card-header">
-				<h5 class="mb-0">
+				<h5 class="mb-0" style="color:#333333">
 					<i class="bi bi-person-badge me-2"></i>Players Report
 				</h5>
 			</div>
 			<div class="card-body">
-				<p class="text-light mb-3">Detailed player statistics, performance metrics, and records</p>
+				<p class="mb-3" style="color:#666666">Detailed player statistics, performance metrics, and records</p>
 				<div class="d-flex gap-2">
 					<button class="btn btn-sm btn-primary rounded-3">
 						<i class="bi bi-file-pdf me-1"></i>PDF
@@ -62,14 +78,14 @@
 	</div>
 
 	<div class="col-lg-6 mb-3">
-		<div class="card">
+		<div class="card shadow-sm">
 			<div class="card-header">
-				<h5 class="mb-0">
+				<h5 class="mb-0" style="color:#333333">
 					<i class="bi bi-calendar2-event me-2"></i>Matches Report
 				</h5>
 			</div>
 			<div class="card-body">
-				<p class="text-light mb-3">Match results, schedules, and fixture information</p>
+				<p class="mb-3" style="color:#666666">Match results, schedules, and fixture information</p>
 				<div class="d-flex gap-2">
 					<button class="btn btn-sm btn-primary rounded-3">
 						<i class="bi bi-file-pdf me-1"></i>PDF
@@ -86,14 +102,14 @@
 	</div>
 
 	<div class="col-lg-6 mb-3">
-		<div class="card">
+		<div class="card shadow-sm">
 			<div class="card-header">
-				<h5 class="mb-0">
+				<h5 class="mb-0" style="color:#333333">
 					<i class="bi bi-cash-coin me-2"></i>Revenue Report
 				</h5>
 			</div>
 			<div class="card-body">
-				<p class="text-light mb-3">Ticket sales, revenue analysis, and financial overview</p>
+				<p class="mb-3" style="color:#666666">Ticket sales, revenue analysis, and financial overview</p>
 				<div class="d-flex gap-2">
 					<button class="btn btn-sm btn-primary rounded-3">
 						<i class="bi bi-file-pdf me-1"></i>PDF
@@ -110,14 +126,14 @@
 	</div>
 
 	<div class="col-lg-6 mb-3">
-		<div class="card">
+		<div class="card shadow-sm">
 			<div class="card-header">
-				<h5 class="mb-0">
+				<h5 class="mb-0" style="color:#333333">
 					<i class="bi bi-ticket-perforated me-2"></i>Tickets Report
 				</h5>
 			</div>
 			<div class="card-body">
-				<p class="text-light mb-3">Ticket booking trends, capacity analysis, and sales data</p>
+				<p class="mb-3" style="color:#666666">Ticket booking trends, capacity analysis, and sales data</p>
 				<div class="d-flex gap-2">
 					<button class="btn btn-sm btn-primary rounded-3">
 						<i class="bi bi-file-pdf me-1"></i>PDF
@@ -133,27 +149,29 @@
 		</div>
 	</div>
 
-	<div class="col-lg-6 mb-3">
-		<div class="card">
-			<div class="card-header">
-				<h5 class="mb-0">
-					<i class="bi bi-star-fill me-2"></i>Fan Report
-				</h5>
-			</div>
-			<div class="card-body">
-				<p class="text-light mb-3">Loyalty program metrics, fan engagement, and rewards data</p>
-				<div class="d-flex gap-2">
-					<button class="btn btn-sm btn-primary rounded-3">
-						<i class="bi bi-file-pdf me-1"></i>PDF
-					</button>
-					<button class="btn btn-sm btn-success rounded-3">
-						<i class="bi bi-file-earmark-excel me-1"></i>Excel
-					</button>
-					<button class="btn btn-sm btn-secondary rounded-3">
-						<i class="bi bi-printer me-1"></i>Print
-					</button>
+				<div class="col-lg-6 mb-3">
+					<div class="card shadow-sm">
+						<div class="card-header">
+							<h5 class="mb-0" style="color:#333333">
+								<i class="bi bi-star-fill me-2"></i>Fan Report
+							</h5>
+						</div>
+						<div class="card-body">
+							<p class="mb-3" style="color:#666666">Loyalty program metrics, fan engagement, and rewards data</p>
+							<div class="d-flex gap-2">
+								<button class="btn btn-sm btn-primary rounded-3">
+									<i class="bi bi-file-pdf me-1"></i>PDF
+								</button>
+								<button class="btn btn-sm btn-success rounded-3">
+									<i class="bi bi-file-earmark-excel me-1"></i>Excel
+								</button>
+								<button class="btn btn-sm btn-secondary rounded-3">
+									<i class="bi bi-printer me-1"></i>Print
+								</button>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-</div>

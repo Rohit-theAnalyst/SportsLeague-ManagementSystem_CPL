@@ -50,9 +50,9 @@ namespace SportsLeagueManagementSystem_CPL.Controllers
         // GET: MATCHS/Create
         public IActionResult Create()
         {
-            ViewData["Team1Id"] = new SelectList(_context.Teams, "TeamId", "TeamName");
-            ViewData["Team2Id"] = new SelectList(_context.Teams, "TeamId", "TeamName");
-            ViewData["VenueId"] = new SelectList(_context.Venues, "VenueId", "VenueName");
+            ViewBag.HomeTeamId = new SelectList(_context.Teams, "TeamId", "TeamName");
+            ViewBag.AwayTeamId = new SelectList(_context.Teams, "TeamId", "TeamName");
+            ViewBag.VenueId = new SelectList(_context.Venues, "VenueId", "VenueName");
 
             return View();
         }
@@ -62,14 +62,39 @@ namespace SportsLeagueManagementSystem_CPL.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("MatchId,Team1Id,Team2Id,VenueId,MatchDate,Status")] Match match)
+        public async Task<IActionResult> Create([Bind("MatchId,Team1Id,Team2Id,VenueId,MatchDate,Status,Result")] Match match)
         {
+            // combine separate date and time inputs if provided
+            var dateOnly = Request.Form["MatchDateOnly"].FirstOrDefault();
+            var timeOnly = Request.Form["MatchTimeOnly"].FirstOrDefault();
+            if (!string.IsNullOrEmpty(dateOnly))
+            {
+                DateTime datePart;
+                if (DateTime.TryParse(dateOnly, out datePart))
+                {
+                    if (!string.IsNullOrEmpty(timeOnly) && TimeSpan.TryParse(timeOnly, out var timePart))
+                    {
+                        match.MatchDate = datePart.Date + timePart;
+                    }
+                    else
+                    {
+                        match.MatchDate = datePart.Date;
+                    }
+                }
+            }
+
             if (ModelState.IsValid)
             {
                 _context.Add(match);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
+            // repopulate ViewBags for redisplay
+            ViewBag.HomeTeamId = new SelectList(_context.Teams, "TeamId", "TeamName", match.Team1Id);
+            ViewBag.AwayTeamId = new SelectList(_context.Teams, "TeamId", "TeamName", match.Team2Id);
+            ViewBag.VenueId = new SelectList(_context.Venues, "VenueId", "VenueName", match.VenueId);
+
             return View(match);
         }
 
@@ -86,27 +111,15 @@ namespace SportsLeagueManagementSystem_CPL.Controllers
             {
                 return NotFound();
             }
-            ViewData["Team1Id"] = new SelectList(
-                                           _context.Teams,
-                                          "TeamId",
-                                          "TeamName",
-                                         match.Team1Id);
-            ViewData["Team2Id"] = new SelectList(
-                                          _context.Teams,
-                                            "TeamId",
-                                           "TeamName",
-                                        match.Team2Id);
-            ViewData["VenueId"] = new SelectList(
-                                         _context.Venues,
-                                          "VenueId",
-                                          "VenueName",
-                                         match.VenueId);
+            ViewBag.HomeTeamId = new SelectList(_context.Teams, "TeamId", "TeamName", match.Team1Id);
+            ViewBag.AwayTeamId = new SelectList(_context.Teams, "TeamId", "TeamName", match.Team2Id);
+            ViewBag.VenueId = new SelectList(_context.Venues, "VenueId", "VenueName", match.VenueId);
             ViewData["Status"] = new SelectList(new[]
             {
-                                            "Scheduled",
-                                           "Completed",
-                                            "Cancelled"
-                                             }, match.Status);
+                "Scheduled",
+                "Live",
+                "Completed"
+            }, match.Status);
             return View(match);
         }
 
@@ -115,11 +128,30 @@ namespace SportsLeagueManagementSystem_CPL.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int? id, [Bind("MatchId,Team1Id,Team2Id,VenueId,MatchDate,Status")] Match match)
+        public async Task<IActionResult> Edit(int? id, [Bind("MatchId,Team1Id,Team2Id,VenueId,MatchDate,Status,Result")] Match match)
         {
             if (id != match.MatchId)
             {
                 return NotFound();
+            }
+
+            // combine separate date/time fields if present
+            var dateOnly = Request.Form["MatchDateOnly"].FirstOrDefault();
+            var timeOnly = Request.Form["MatchTimeOnly"].FirstOrDefault();
+            if (!string.IsNullOrEmpty(dateOnly))
+            {
+                DateTime datePart;
+                if (DateTime.TryParse(dateOnly, out datePart))
+                {
+                    if (!string.IsNullOrEmpty(timeOnly) && TimeSpan.TryParse(timeOnly, out var timePart))
+                    {
+                        match.MatchDate = datePart.Date + timePart;
+                    }
+                    else
+                    {
+                        match.MatchDate = datePart.Date;
+                    }
+                }
             }
 
             if (ModelState.IsValid)
@@ -142,27 +174,15 @@ namespace SportsLeagueManagementSystem_CPL.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["Team1Id"] = new SelectList(
-   _context.Teams,
-   "TeamId",
-   "TeamName",
-   match.Team1Id);
-            ViewData["Team2Id"] = new SelectList(
-               _context.Teams,
-               "TeamId",
-               "TeamName",
-               match.Team2Id);
-            ViewData["VenueId"] = new SelectList(
-               _context.Venues,
-               "VenueId",
-               "VenueName",
-               match.VenueId);
+            ViewBag.HomeTeamId = new SelectList(_context.Teams, "TeamId", "TeamName", match.Team1Id);
+            ViewBag.AwayTeamId = new SelectList(_context.Teams, "TeamId", "TeamName", match.Team2Id);
+            ViewBag.VenueId = new SelectList(_context.Venues, "VenueId", "VenueName", match.VenueId);
             ViewData["Status"] = new SelectList(new List<string>
-{
-   "Scheduled",
-   "Completed",
-   "Cancelled"
-}, match.Status);
+            {
+                "Scheduled",
+                "Live",
+                "Completed"
+            }, match.Status);
             return View(match);
         }
 

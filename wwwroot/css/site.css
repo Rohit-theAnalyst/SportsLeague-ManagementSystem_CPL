@@ -35,6 +35,10 @@ html, body {
 main {
     background-color: transparent;
     min-height: calc(100vh - 75px);
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
 }
 
 /* Page Transitions */

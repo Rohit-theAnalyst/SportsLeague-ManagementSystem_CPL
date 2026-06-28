@@ -4,178 +4,161 @@
 	ViewData["Title"] = "Fan Loyalty & Merchandise Management";
 }
 
-<!-- Page Header with Breadcrumb -->
-<div class="mb-4">
-	<nav aria-label="breadcrumb">
-		<ol class="breadcrumb">
-			<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none">Dashboard</a></li>
-			<li class="breadcrumb-item active">Fan Loyalty</li>
-		</ol>
-	</nav>
-	<div class="d-flex justify-content-between align-items-start">
-		<div>
-			<h1 class="mb-2">Fan Loyalty & Merchandise Management</h1>
-			<p class="text-muted mb-0">Manage fans, loyalty points and merchandise</p>
+<div class="fanprofiles-page p-4">
+	<div class="container-fluid" style="padding-right: 30px;">
+	<style>
+		.fanprofiles-page { background: #ffffff; color: #333333; }
+		.stats-card { color: #ffffff; height: auto !important; min-height: unset !important; }
+		.bg-purple { background: #6f42c1; }
+		.btn-icon { width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+		.stats-card .card-body { padding: 8px 10px !important; min-height: unset !important; height: auto !important; display: block; }
+		.stats-card i { font-size: 1rem; }
+		.stats-card h6 { font-size: .7rem; margin: 0 !important; color: #ffffff; }
+		.stats-card h3 { margin: 0 !important; font-size: 1rem; }
+		.table thead { background: #1a1a2e; color: #ffffff; }
+		.table tbody tr { background: #ffffff; color: #333333; }
+		.table.table-striped tbody tr:nth-of-type(odd) { background-color: #f8f9fa; }
+	</style>
+
+	<!-- Page Header -->
+	<div class="mb-4">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="@Url.Action("Index", "Dashboard")" class="text-decoration-none" style="color:#333333">Dashboard</a></li>
+				<li class="breadcrumb-item active" style="color:#333333">Fan Loyalty</li>
+			</ol>
+		</nav>
+		<div class="d-flex justify-content-between align-items-start">
+			<div>
+				<h1 class="mb-2" style="color:#333333">Fan Loyalty & Merchandise Management</h1>
+				<p class="mb-0" style="color:#333333">Manage fans, loyalty points and merchandise</p>
+			</div>
+			<a href="@Url.Action("Create", "FanProfiles")" class="btn btn-primary">
+				<i class="bi bi-plus-circle me-2"></i>+ Add New Fan
+			</a>
 		</div>
-		<a href="@Url.Action("Create", "FanProfiles")" class="btn btn-primary">
-			<i class="bi bi-plus-circle me-2"></i>Add New Fan
-		</a>
 	</div>
-</div>
 
-<!-- Stats Cards -->
-@{
-	int totalFans = Model?.Count() ?? 0;
-	int activeMembers = Model?.Count(f => f.MembershipStatus == "Active") ?? 0;
-	int totalLoyaltyPoints = Model?.Sum(f => f.LoyalityPoints) ?? 0;
-	int merchandiseSales = Model?.Sum(f => f.RewardPoints) ?? 0;
-}
+	<!-- Stats -->
+	@{
+		int totalFans = Model?.Count() ?? 0;
+		int activeMembers = Model?.Count(f => f.MembershipStatus == "Active") ?? 0;
+		int totalLoyaltyPoints = Model?.Sum(f => f.LoyalityPoints) ?? 0;
+		int merchandiseSales = Model?.Sum(f => f.RewardPoints) ?? 0;
+	}
 
-<div class="row mb-4">
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-primary rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-person-heart text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Total Fans</h6>
-						<h4 class="mb-0">@totalFans</h4>
-					</div>
+	<div class="row mb-2 g-2" style="width:100%; margin:0;">
+		<div class="col">
+			<div class="card stats-card bg-primary border-0 shadow-sm w-100">
+				<div class="card-body">
+					<h6>Total Fans</h6>
+					<h3>@totalFans</h3>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="card stats-card bg-success border-0 shadow-sm w-100">
+				<div class="card-body">
+					<h6>Active Members</h6>
+					<h3>@activeMembers</h3>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="card stats-card bg-warning border-0 shadow-sm w-100">
+				<div class="card-body">
+					<h6>Loyalty Points Issued</h6>
+					<h3>@totalLoyaltyPoints.ToString("N0")</h3>
+				</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="card stats-card border-0 shadow-sm w-100" style="background: #6f42c1;">
+				<div class="card-body">
+					<h6>Merchandise Sales</h6>
+					<h3>@merchandiseSales</h3>
 				</div>
 			</div>
 		</div>
 	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-success rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-check-circle text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Active Members</h6>
-						<h4 class="mb-0">@activeMembers</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-warning rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-star text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Loyalty Points Issued</h6>
-						<h4 class="mb-0">@totalLoyaltyPoints.ToString("N0")</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="col-md-3">
-		<div class="card border-0 shadow-sm">
-			<div class="card-body">
-				<div class="d-flex align-items-center">
-					<div class="flex-shrink-0">
-						<div class="bg-info rounded-circle p-3" style="width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-							<i class="bi bi-bag text-white"></i>
-						</div>
-					</div>
-					<div class="ms-3">
-						<h6 class="text-muted mb-1">Merchandise Sales</h6>
-						<h4 class="mb-0">@merchandiseSales</h4>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
 
-<!-- Search Section -->
-<div class="row mb-4">
-	<div class="col-12">
-		<div class="input-group">
-			<span class="input-group-text bg-light border-0">
-				<i class="bi bi-search"></i>
-			</span>
-			<input type="text" class="form-control border-start-0" placeholder="Search by fan name..." id="searchInput">
+	<!-- Search -->
+	<div class="row mb-3">
+		<div class="col-12">
+			<div class="input-group">
+				<span class="input-group-text bg-light border-0">
+					<i class="bi bi-search"></i>
+				</span>
+				<input type="text" class="form-control border-start-0" placeholder="Search by fan name..." id="searchInput">
+			</div>
 		</div>
 	</div>
-</div>
 
-<!-- Fans Table -->
-<div class="card border-0 shadow-sm">
-	<div class="table-responsive">
-		<table class="table table-hover mb-0">
-			<thead class="table-light">
-				<tr>
-					<th style="width: 5%">#</th>
-					<th style="width: 15%">Fan ID</th>
-					<th style="width: 18%">Fan Name</th>
-					<th style="width: 15%">Membership Tier</th>
-					<th style="width: 12%">Loyalty Points</th>
-					<th style="width: 12%">Member Since</th>
-					<th style="width: 18%">Actions</th>
-				</tr>
-			</thead>
-			<tbody>
-				@if (Model != null && Model.Any())
-				{
-					int rowNum = 1;
-					@foreach (var fan in Model)
+	<!-- Table -->
+	<div class="card border-0 shadow-sm w-100">
+		<div class="table-responsive">
+			<table class="table table-hover table-striped mb-0">
+				<thead>
+					<tr>
+						<th style="width: 5%">#</th>
+						<th style="width: 15%">Fan ID</th>
+						<th style="width: 18%">Fan Name</th>
+						<th style="width: 15%">Membership Tier</th>
+						<th style="width: 12%">Loyalty Points</th>
+						<th style="width: 12%">Member Since</th>
+						<th style="width: 18%">Actions</th>
+					</tr>
+				</thead>
+				<tbody>
+					@if (Model != null && Model.Any())
+					{
+						int rowNum = 1;
+						@foreach (var fan in Model)
+						{
+							<tr>
+								<td>@rowNum</td>
+								<td><strong>@fan.FanId</strong></td>
+								<td>@fan.FanName</td>
+								<td>
+									<span class="badge @(fan.MembershipLevel == "Gold" ? "bg-warning" : fan.MembershipLevel == "Silver" ? "bg-secondary" : "bg-light text-dark")">
+										@(fan.MembershipLevel ?? "Standard")
+									</span>
+								</td>
+								<td>
+									<span class="badge bg-light text-dark">@fan.LoyalityPoints</span>
+								</td>
+								<td>@(fan.MemberSince != DateTime.MinValue ? fan.MemberSince.ToString("MMM dd, yyyy") : "—")</td>
+								<td>
+									<a href="@Url.Action("Details", "FanProfiles", new { id = fan.FanId })" class="btn btn-sm btn-primary btn-icon" title="View">
+										<i class="bi bi-eye"></i>
+									</a>
+									<a href="@Url.Action("Edit", "FanProfiles", new { id = fan.FanId })" class="btn btn-sm btn-success btn-icon ms-1" title="Edit">
+										<i class="bi bi-pencil"></i>
+									</a>
+									<a href="@Url.Action("Delete", "FanProfiles", new { id = fan.FanId })" class="btn btn-sm btn-danger btn-icon ms-1" title="Delete">
+										<i class="bi bi-trash"></i>
+									</a>
+								</td>
+							</tr>
+							rowNum++;
+						}
+					}
+					else
 					{
 						<tr>
-							<td>@rowNum</td>
-							<td><strong>@fan.FanId</strong></td>
-							<td>@fan.FanName</td>
-							<td>
-								<span class="badge @(fan.MembershipLevel == "Gold" ? "bg-warning" : fan.MembershipLevel == "Silver" ? "bg-secondary" : "bg-light text-dark")">
-									@(fan.MembershipLevel ?? "Standard")
-								</span>
-							</td>
-							<td>
-								<span class="badge bg-light text-dark">@fan.LoyalityPoints</span>
-							</td>
-							<td>@(fan.MemberSince != DateTime.MinValue ? fan.MemberSince.ToString("MMM dd, yyyy") : "—")</td>
-							<td>
-								<a href="@Url.Action("Details", "FanProfiles", new { id = fan.FanId })" class="btn btn-sm btn-primary" title="View">
-									<i class="bi bi-eye"></i>
-								</a>
-								<a href="@Url.Action("Edit", "FanProfiles", new { id = fan.FanId })" class="btn btn-sm btn-info" title="Edit">
-									<i class="bi bi-pencil"></i>
-								</a>
-								<a href="@Url.Action("Delete", "FanProfiles", new { id = fan.FanId })" class="btn btn-sm btn-danger" title="Delete">
-									<i class="bi bi-trash"></i>
-								</a>
+							<td colspan="7" class="text-center py-4 text-muted">
+								<i class="bi bi-inbox" style="font-size: 2rem;"></i>
+								<p class="mt-2">No fans found</p>
 							</td>
 						</tr>
-						rowNum++;
 					}
-				}
-				else
-				{
-					<tr>
-						<td colspan="7" class="text-center py-4 text-muted">
-							<i class="bi bi-inbox" style="font-size: 2rem;"></i>
-							<p class="mt-2">No fans found</p>
-						</td>
-					</tr>
-				}
-			</tbody>
-		</table>
+				</tbody>
+			</table>
+		</div>
 	</div>
+
 </div>
+	</div>
 
 @section Scripts {
 	<script>
