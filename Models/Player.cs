@@ -34,18 +34,6 @@ namespace SportsLeagueManagementSystem_CPL.Models
         public string PlayerStatus { get; set; } = string.Empty;
 
         public Team? Team { get; set; }
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
     }
 }
