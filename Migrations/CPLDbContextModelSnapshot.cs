@@ -256,6 +256,8 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+
+
                     b.HasKey("TeamId");
 
                     b.ToTable("Teams");
@@ -293,6 +295,10 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
                     b.Property<int>("NumberOfTickets")
                         .HasColumnType("int");
+
+                    b.Property<string>("PaymentMethod")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal?>("PricePerTicket")
                         .HasColumnType("decimal(18,2)");
@@ -402,6 +408,8 @@ namespace SportsLeagueManagementSystem_CPL.Migrations
 
                     b.Navigation("Team");
                 });
+
+
 
             modelBuilder.Entity("SportsLeagueManagementSystem_CPL.Models.TicketBooking", b =>
                 {

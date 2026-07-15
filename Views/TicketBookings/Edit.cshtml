@@ -24,8 +24,15 @@
 <div class="row justify-content-center">
 	<div class="col-lg-7">
 		<div class="card border-0 shadow-sm create-card" style="max-width: 650px; margin: 0 auto; background:#ffffff;">
-			<div class="card-body" style="padding:30px;">
+		<div class="card-body" style="padding:30px; background:#ffffff;">
 				<form asp-action="Edit" method="post">
+					@Html.AntiForgeryToken()
+					<style>
+						.create-card { background: #ffffff !important; }
+						.create-card .form-label { color: #333333 !important; font-weight:600; }
+						.create-card input, .create-card select, .create-card textarea { background-color: #ffffff !important; color: #333333 !important; border: 1px solid #ced4da; }
+						.create-card ::placeholder { color: #6c757d; }
+					</style>
 					<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
 					<input type="hidden" asp-for="BookingId" />
@@ -121,27 +128,35 @@
 					<!-- Price Per Ticket -->
 					<div class="mb-3">
 						<label class="form-label fw-bold" for="pricePerTicket">Price Per Ticket</label>
-						<input id="pricePerTicket" name="PricePerTicket" type="text" value="@(Model.PricePerTicket.HasValue ? ("₹" + Model.PricePerTicket.Value.ToString("N2")) : "")" class="form-control rounded-2" readonly>
+			<input id="pricePerTicket" name="PricePerTicketDisplay" type="text" value="@(Model.PricePerTicket.HasValue ? ("₹" + Model.PricePerTicket.Value.ToString("N2")) : "")" class="form-control rounded-2" readonly>
+			<input id="pricePerTicketHidden" name="PricePerTicket" type="hidden" value="@(Model.PricePerTicket.HasValue ? Model.PricePerTicket.Value.ToString() : "0")" />
 						<span asp-validation-for="PricePerTicket" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Total Price -->
 					<div class="mb-3">
 						<label class="form-label fw-bold" for="totalPrice">Total Price</label>
-						<input id="totalPrice" name="TotalPrice" type="text" value="@(Model.TotalPrice > 0 ? ("₹" + Model.TotalPrice.ToString("N2")) : "")" class="form-control rounded-2" readonly>
+			<input id="totalPrice" name="TotalPriceDisplay" type="text" value="@(Model.TotalPrice > 0 ? ("₹" + Model.TotalPrice.ToString("N2")) : "")" class="form-control rounded-2" readonly>
+			<input id="totalPriceHidden" name="TotalPrice" type="hidden" value="@(Model.TotalPrice.ToString())" />
 						<span asp-validation-for="TotalPrice" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Booking Status -->
-					<div class="mb-3">
-						<label asp-for="BookingStatus" class="form-label fw-bold">Status</label>
-						<select asp-for="BookingStatus" class="form-select rounded-2">
-							<option value="Pending">Pending</option>
-							<option value="Confirmed">Confirmed</option>
-							<option value="Cancelled">Cancelled</option>
-						</select>
-						<span asp-validation-for="BookingStatus" class="text-danger d-block mt-1"></span>
-					</div>
+		<!-- Booking Status (hidden in edit form, maintained server-side) -->
+		<input type="hidden" asp-for="BookingStatus" />
+
+		<!-- Payment Method -->
+		<div class="mb-3">
+			<label class="form-label fw-bold" for="paymentMethod">Payment Method</label>
+			<select id="paymentMethod" name="PaymentMethod" class="form-select rounded-2">
+				<option value="">Select Payment Method</option>
+			<option value="Cash" selected="@(Model?.PaymentMethod == "Cash" ? "selected" : null)">Cash</option>
+			<option value="UPI" selected="@(Model?.PaymentMethod == "UPI" ? "selected" : null)">UPI</option>
+			<option value="Card" selected="@(Model?.PaymentMethod == "Card" ? "selected" : null)">Card</option>
+			<option value="Net Banking" selected="@(Model?.PaymentMethod == "Net Banking" ? "selected" : null)">Net Banking</option>
+			</select>
+			<span asp-validation-for="PaymentMethod" class="text-danger d-block mt-1"></span>
+		</div>
 
 					<!-- Seat Number -->
 					<div class="mb-4">
@@ -164,7 +179,7 @@
 @section Scripts {
 	<partial name="_ValidationScriptsPartial" />
 	<script>
-		const prices = { 'General': 500, 'Premium': 1500, 'VIP': 3000, 'Box': 5000 };
+		const prices = { 'General': 800, 'Premium': 1500, 'VIP': 3000, 'Box': 5000 };
 		function calculate() {
 			const catEl = document.getElementById('category');
 			const numEl = document.getElementById('numberOfTickets');
@@ -183,5 +198,15 @@
 			if (num) num.addEventListener('input', calculate);
 			calculate();
 		});
+			@if (ViewBag.BookingUpdated != null && (bool)ViewBag.BookingUpdated)
+			{
+				<text>
+				// After successful update, show confirmation then redirect to bookings list
+				setTimeout(function(){
+					alert('Booking Updated Successfully');
+					window.location.href = '@Url.Action("Index", "TicketBookings")';
+				}, 600);
+				</text>
+			}
 	</script>
 }

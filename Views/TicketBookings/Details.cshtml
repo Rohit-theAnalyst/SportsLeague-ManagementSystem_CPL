@@ -5,8 +5,11 @@
 }
 
 <style>
-	.details-card { background: #ffffff; color: #333333; }
-	.details-card .form-label { color: #333333; }
+	/* Keep dark page background elsewhere; ensure card text is visible */
+	.create-card { background: #ffffff !important; }
+	.create-card .form-label { color: #333333 !important; font-weight:600; }
+	.create-card input, .create-card select, .create-card textarea { background-color: #ffffff !important; color: #333333 !important; border: 1px solid #ced4da; }
+	.create-card ::placeholder { color: #6c757d; }
 </style>
 
 <!-- Page Header with Breadcrumb -->
@@ -34,93 +37,86 @@
 	</div>
 </div>
 
-<!-- Booking Details Card -->
-<div class="card border-0 shadow-sm details-card" style="max-width: 650px;">
-	<div class="card-body p-5">
-		<!-- Booking ID -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Booking ID</label>
-			<p class="mb-0">@Model.BookingId</p>
-		</div>
+<!-- Booking Details Card (centered like Create/Edit) -->
+<div class="row justify-content-center">
+	<div class="col-lg-7">
+		<div class="card border-0 shadow-sm create-card" style="max-width: 650px; margin: 0 auto; background:#ffffff;">
+			<div class="card-body" style="padding:30px; background:#ffffff;">
+				<!-- Display fields as readonly form controls to match create/edit layout -->
 
-		<!-- Match -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Match</label>
-			<p class="mb-0">@(Model.Match != null ? (Model.Match.Team1?.TeamName + " vs " + Model.Match.Team2?.TeamName) : "—")</p>
-		</div>
+				<!-- Booking ID -->
+				<div class="mb-3">
+					<label class="form-label">Booking ID</label>
+					<input class="form-control" type="text" readonly value="@Model.BookingId" />
+				</div>
 
-		<!-- Customer Name -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Customer Name</label>
-			<p class="mb-0">@(Model.CustomerName ?? Model.FanName ?? "—")</p>
-		</div>
+				<!-- Match -->
+				<div class="mb-3">
+					<label class="form-label">Match</label>
+					<input class="form-control" type="text" readonly value="@(Model.Match != null ? (Model.Match.Team1?.TeamName + " vs " + Model.Match.Team2?.TeamName) : "—")" />
+				</div>
 
-		<!-- Customer Email -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Customer Email</label>
-			<p class="mb-0">@(Model.CustomerEmail ?? "—")</p>
-		</div>
+				<!-- Customer Name -->
+				<div class="mb-3">
+					<label class="form-label">Customer Name</label>
+					<input class="form-control" type="text" readonly value="@(Model.CustomerName ?? Model.FanName ?? "—")" />
+				</div>
 
-		<!-- Ticket Category -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Category</label>
-			<p class="mb-0">@(Model.TicketCategory ?? "—")</p>
-		</div>
+				<!-- Customer Email -->
+				<div class="mb-3">
+					<label class="form-label">Customer Email</label>
+					<input class="form-control" type="email" readonly value="@(Model.CustomerEmail ?? "—")" />
+				</div>
 
-		<!-- Number of Tickets -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Seats</label>
-			<p class="mb-0">@Model.NumberOfTickets</p>
-		</div>
+				<!-- Ticket Category -->
+				<div class="mb-3">
+					<label class="form-label">Category</label>
+					<input class="form-control" type="text" readonly value="@(Model.TicketCategory ?? "—")" />
+				</div>
 
-		<!-- Price Per Ticket -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Price Per Ticket</label>
-			<p class="mb-0">@(Model.PricePerTicket != null ? ("₹" + Model.PricePerTicket.Value.ToString("N2")) : "—")</p>
-		</div>
+				<!-- Number of Tickets -->
+				<div class="mb-3">
+					<label class="form-label">Seats</label>
+					<input class="form-control" type="text" readonly value="@Model.NumberOfTickets" />
+				</div>
 
-		<!-- Total Price -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Total Price</label>
-			<p class="mb-0">₹@Model.TotalPrice.ToString("N2")</p>
-		</div>
+				<!-- Price Per Ticket -->
+				<div class="mb-3">
+					<label class="form-label">Price Per Ticket</label>
+					<input class="form-control" type="text" readonly value="@(Model.PricePerTicket != null ? ("₹" + Model.PricePerTicket.Value.ToString("N2")) : "—")" />
+				</div>
 
-		<!-- Seat Number -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Seat Number</label>
-			<p class="mb-0">@(Model.SeatNumber ?? "—")</p>
-		</div>
+				<!-- Total Price -->
+				<div class="mb-3">
+					<label class="form-label">Total Price</label>
+					<input class="form-control" type="text" readonly value="₹@Model.TotalPrice.ToString("N2")" />
+				</div>
 
-		<!-- Booking Date -->
-		<div class="mb-3">
-			<label class="form-label fw-bold">Booking Date</label>
-			<p class="mb-0">@(Model.BookingDate != DateTime.MinValue ? Model.BookingDate.ToString("MMM dd, yyyy HH:mm") : "—")</p>
-		</div>
+				<!-- Payment Method -->
+				<div class="mb-3">
+					<label class="form-label">Payment Method</label>
+					<input class="form-control" type="text" readonly value="@(Model.PaymentMethod ?? "—")" />
+				</div>
 
-		<!-- Booking Status -->
-		<div class="mb-4">
-			<label class="form-label fw-bold">Status</label>
-			<p class="mb-0">
-				@if ((Model.BookingStatus ?? Model.Status) == "Confirmed")
-				{
-					<span class="badge bg-success">Confirmed</span>
-				}
-				else if ((Model.BookingStatus ?? Model.Status) == "Cancelled")
-				{
-					<span class="badge bg-danger">Cancelled</span>
-				}
-				else
-				{
-					<span class="badge bg-warning text-dark">Pending</span>
-				}
-			</p>
-		</div>
+				<!-- Seat Number -->
+				<div class="mb-3">
+					<label class="form-label">Seat Number</label>
+					<input class="form-control" type="text" readonly value="@(Model.SeatNumber ?? "—")" />
+				</div>
 
-		<!-- Back Button -->
-		<div class="d-grid gap-2">
-			<a href="@Url.Action("Index", "TicketBookings")" class="btn btn-secondary">
-				<i class="bi bi-arrow-left me-2"></i>Back to Bookings
-			</a>
+				<!-- Booking Date -->
+				<div class="mb-3">
+					<label class="form-label">Booking Date</label>
+					<input class="form-control" type="text" readonly value="@(Model.BookingDate != DateTime.MinValue ? Model.BookingDate.ToString("MMM dd, yyyy HH:mm") : "—")" />
+				</div>
+
+				<!-- Back Button -->
+				<div class="d-grid gap-2">
+					<a href="@Url.Action("Index", "TicketBookings")" class="btn btn-secondary">
+						<i class="bi bi-arrow-left me-2"></i>Back to Bookings
+					</a>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>

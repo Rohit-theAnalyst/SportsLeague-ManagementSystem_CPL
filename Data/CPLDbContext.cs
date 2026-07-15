@@ -46,6 +46,8 @@ namespace SportsLeagueManagementSystem_CPL.Data
 
                 .OnDelete(DeleteBehavior.Restrict);
 
+            // Team-Venue relationship removed: Teams no longer reference Venues
+
         }
 
     }

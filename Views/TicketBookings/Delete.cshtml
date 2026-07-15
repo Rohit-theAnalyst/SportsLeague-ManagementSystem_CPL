@@ -51,7 +51,10 @@
 						</div>
 
 				<!-- Delete Form -->
-				<form asp-action="DeleteConfirmed" method="post">
+				<form asp-action="Delete" method="post">
+					@Html.AntiForgeryToken()
+					<!-- ensure the id parameter is posted so the controller can bind to (int? id) -->
+					<input type="hidden" name="id" value="@Model.BookingId" />
 					<input type="hidden" asp-for="BookingId" />
 
 					<div class="d-grid gap-2">

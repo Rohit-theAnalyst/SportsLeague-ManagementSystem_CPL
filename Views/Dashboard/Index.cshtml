@@ -9,8 +9,9 @@
 	<div class="dashboard-header">
 		<div class="dashboard-header-content">
 			<!-- Title with Trophy Emoji -->
+			@{ var role = Context.Session.GetString("UserRole") ?? "Admin"; }
 			<h1 class="dashboard-title">
-				🏆 CPL ADMIN DASHBOARD
+				🏆 @(role == "TeamManager" ? "CPL TEAM MANAGER DASHBOARD" : "CPL ADMIN DASHBOARD")
 			</h1>
 
 			<!-- Decorative Gold Lines -->
@@ -27,29 +28,34 @@
 
 	<!-- Cards Container - Bootstrap Grid -->
 	<div class="dashboard-grid">
+
 		<!-- Row 1: Teams, Players, Matches -->
 
-		<!-- Teams Card -->
-		<a href="@Url.Action("Index", "Teams")" class="card blue">
-			<div class="icon">
-				<i class="bi bi-people-fill"></i>
-			</div>
-			<h2>Teams</h2>
-			<p>Add, update and manage CPL Teams</p>
-			<span class="view-details">View Details →</span>
-		</a>
+		@* Teams and Players cards are hidden for Admin role *@
+		@if (role != "Admin")
+		{
+			<!-- Teams Card -->
+			<a href="@Url.Action("Index", "Teams")" class="card blue">
+				<div class="icon">
+					<i class="bi bi-people-fill"></i>
+				</div>
+				<h2>Teams</h2>
+				<p>Add, update and manage CPL Teams</p>
+				<span class="view-details">View Details →</span>
+			</a>
 
-		<!-- Players Card -->
-		<a href="@Url.Action("Index", "Players")" class="card green">
-			<div class="icon">
-				<i class="bi bi-person-standing"></i>
-			</div>
-			<h2>Players</h2>
-			<p>Add, update and manage players information</p>
-			<span class="view-details">View Details →</span>
-		</a>
+			<!-- Players Card -->
+			<a href="@Url.Action("Index", "Players")" class="card green">
+				<div class="icon">
+					<i class="bi bi-person-standing"></i>
+				</div>
+				<h2>Players</h2>
+				<p>Add, update and manage players information</p>
+				<span class="view-details">View Details →</span>
+			</a>
+		}
 
-		<!-- Matches Card -->
+		<!-- Matches Card (always visible to non-fan roles) -->
 		<a href="@Url.Action("Index", "Matches")" class="card purple">
 			<div class="icon">
 				<i class="bi bi-calendar-event-fill"></i>

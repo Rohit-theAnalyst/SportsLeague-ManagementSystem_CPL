@@ -30,13 +30,15 @@ public class TeamsController : Controller
 
             return View(teams);
         }
-        catch (InvalidOperationException ex)
+        catch (InvalidOperationException)
         {
             ModelState.AddModelError("", "Unable to connect to the database. Please ensure SQL Server is running and accessible.");
             return View(new List<Team>());
         }
         catch (Microsoft.Data.SqlClient.SqlException ex)
         {
+            // Log exception if logging is available (avoid unused variable warning)
+            try { var _ = ex.Message; } catch { }
             ModelState.AddModelError("", "Database connection error: " + ex.Message);
             return View(new List<Team>());
         }
@@ -121,7 +123,6 @@ public class TeamsController : Controller
         {
             return NotFound();
         }
-
         if (ModelState.IsValid)
         {
             try

@@ -44,19 +44,19 @@
 			<h1 class="mb-2" style="color:#333333">Ticket Inventory & Booking</h1>
 			<p class="mb-0" style="color:#333333">Manage tickets, seat inventory and customer bookings</p>
 		</div>
-		<!-- CHANGED: Updated button styling to match reference - use href with Url.Action -->
-		<a href="@Url.Action("Create", "TicketBookings")" class="btn btn-primary">
-			<i class="bi bi-plus-circle me-2"></i>+ Create Booking
-		</a>
+		<!-- Create Booking moved to 'Book a Ticket' in the Ticket Agent sidebar -->
 	</div>
 </div>
 
 <!-- Stats Cards -->
 @{
 	int totalBookings = Model?.Count() ?? 0;
-	int confirmedBookings = Model?.Count(b => (b.BookingStatus ?? b.Status) == "Confirmed") ?? 0;
-	int cancelledBookings = Model?.Count(b => (b.BookingStatus ?? b.Status) == "Cancelled") ?? 0;
-	decimal totalRevenue = Model?.Where(b => (b.BookingStatus ?? b.Status) == "Confirmed").Sum(b => b.TotalPrice) ?? 0m;
+	// Total Customers = unique customers by CustomerName (fallback if email not present)
+	int totalCustomers = Model?.Select(b => (b.CustomerName ?? string.Empty).Trim()).Where(n => !string.IsNullOrEmpty(n)).Distinct().Count() ?? 0;
+	// VIP Bookings = bookings where TicketCategory == "VIP"
+	int vipBookings = Model?.Count(b => (b.TicketCategory ?? string.Empty).Trim().ToUpper() == "VIP") ?? 0;
+	// Revenue = total booking revenue (sum of TotalPrice for all bookings)
+	decimal totalRevenue = Model?.Sum(b => b.TotalPrice) ?? 0m;
 }
 
 <div class="row mb-2 g-2" style="width:100%; margin:0;">
@@ -65,7 +65,7 @@
 		<div class="card stats-card bg-primary border-0 shadow-sm w-100">
 			<div class="card-body">
 				<h6>Total Bookings</h6>
-				<h3>@totalBookings</h3>
+			<h3 id="totalBookingsCount">@totalBookings</h3>
 			</div>
 		</div>
 	</div>
@@ -73,8 +73,8 @@
 	<div class="col">
 		<div class="card stats-card bg-success border-0 shadow-sm w-100">
 			<div class="card-body">
-				<h6>Confirmed</h6>
-				<h3>@confirmedBookings</h3>
+				<h6>Total Customers</h6>
+				<h3 id="totalCustomersCount">@totalCustomers</h3>
 			</div>
 		</div>
 	</div>
@@ -82,8 +82,8 @@
 	<div class="col">
 		<div class="card stats-card bg-danger border-0 shadow-sm w-100">
 			<div class="card-body">
-				<h6>Cancelled</h6>
-				<h3>@cancelledBookings</h3>
+				<h6>VIP Bookings</h6>
+				<h3 id="vipBookingsCount">@vipBookings</h3>
 			</div>
 		</div>
 	</div>
@@ -92,7 +92,7 @@
 		<div class="card stats-card border-0 shadow-sm w-100" style="background:#6f42c1;">
 			<div class="card-body">
 				<h6>Revenue</h6>
-				<h3>₹@totalRevenue.ToString("N0")</h3>
+				<h3 id="revenueCount">₹@totalRevenue.ToString("N0")</h3>
 			</div>
 		</div>
 	</div>
@@ -101,12 +101,31 @@
 <!-- CHANGED: Updated search section wrapper to match reference - mb-4 w-100 row -->
 <!-- Search Section -->
 <div class="row mb-4 w-100">
-	<div class="col-12">
+	<div class="col-8 col-md-9">
 		<div class="input-group">
 			<span class="input-group-text bg-light border-0">
 				<i class="bi bi-search"></i>
 			</span>
 			<input type="text" class="form-control border-start-0" placeholder="Search by booking ID or customer name..." id="searchInput">
+		</div>
+	</div>
+	<div class="col-4 col-md-3">
+		<div class="input-group">
+			<label class="input-group-text bg-light border-0" for="matchFilter">Match</label>
+			<select id="matchFilter" class="form-select">
+				<option value="">All Matches</option>
+				@{
+					var distinctMatches = Model?.Where(b => b.Match != null).Select(b => new { b.MatchId, Text = b.Match.Team1?.TeamName + " vs " + b.Match.Team2?.TeamName })
+						.GroupBy(x => x.MatchId).Select(g => g.First()).ToList();
+					if (distinctMatches != null)
+					{
+						foreach (var m in distinctMatches)
+						{
+							<option value="@m.MatchId">@m.Text</option>
+						}
+					}
+				}
+			</select>
 		</div>
 	</div>
 </div>
@@ -125,7 +144,7 @@
 						<th style="width: 10%">Category</th>
 						<th style="width: 8%">Seats</th>
 						<th style="width: 10%">Amount (₹)</th>
-						<th style="width: 10%">Status</th>
+				<!-- Status column hidden for Ticket Agent UI per requirement -->
 						<th style="width: 15%">Actions</th>
 					</tr>
 				</thead>
@@ -135,7 +154,7 @@
 						int rowNum = 1;
 						@foreach (var booking in Model)
 						{
-							<tr>
+							<tr data-matchid="@(booking.MatchId)">
 								<td>@rowNum</td>
 								<td><strong>@booking.BookingId</strong></td>
 								<td>@(booking.Match != null ? (booking.Match.Team1?.TeamName + " vs " + booking.Match.Team2?.TeamName) : "—")</td>
@@ -144,33 +163,21 @@
 								<td>
 									<span class="badge bg-light text-dark">@booking.NumberOfTickets</span>
 								</td>
-								<td>₹@booking.TotalPrice.ToString("F2")</td>
-								<td>
-									@if ((booking.BookingStatus ?? booking.Status) == "Confirmed")
-									{
-										<span class="badge badge-confirmed">Confirmed</span>
-									}
-									else if ((booking.BookingStatus ?? booking.Status) == "Cancelled")
-									{
-										<span class="badge badge-cancelled">Cancelled</span>
-									}
-									else
-									{
-										<span class="badge badge-pending">Pending</span>
-									}
-								</td>
+				<td>₹@booking.TotalPrice.ToString("F2")</td>
 								<!-- CHANGED: Updated button styling to match reference - btn-icon class -->
-								<td>
-									<a href="@Url.Action("Details", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-primary btn-icon" title="View">
-										<i class="bi bi-eye"></i>
-									</a>
-									<a href="@Url.Action("Edit", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-success btn-icon ms-1" title="Edit">
-										<i class="bi bi-pencil"></i>
-									</a>
-									<a href="@Url.Action("Delete", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-danger btn-icon ms-1" title="Delete">
-										<i class="bi bi-trash"></i>
-									</a>
-								</td>
+				<td>
+					<div class="d-flex flex-row gap-1">
+						<a href="@Url.Action("Details", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-primary" title="View">
+							<i class="bi bi-eye"></i>
+						</a>
+						<a href="@Url.Action("Edit", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-success" title="Edit">
+							<i class="bi bi-pencil"></i>
+						</a>
+						<a href="@Url.Action("Delete", "TicketBookings", new { id = booking.BookingId })" class="btn btn-sm btn-danger" title="Delete">
+							<i class="bi bi-trash"></i>
+						</a>
+					</div>
+				</td>
 							</tr>
 							rowNum++;
 						}
@@ -194,6 +201,40 @@
 
 @section Scripts {
 	<script>
+		function updateStats() {
+			const rows = Array.from(document.querySelectorAll('tbody tr'))
+				.filter(r => r.style.display !== 'none');
+			// Total bookings visible
+			const totalBookingsVisible = rows.length;
+			// Unique customers by displayed name (column index 3)
+			const customers = new Set();
+			let vipCount = 0;
+			let revenueSum = 0;
+			rows.forEach(row => {
+				const customerCell = row.cells[3];
+				const catCell = row.cells[4];
+				const amtCell = row.cells[6];
+				const custName = customerCell ? (customerCell.textContent || '').trim() : '';
+				if (custName) customers.add(custName);
+				const cat = catCell ? (catCell.textContent || '').trim().toUpperCase() : '';
+				if (cat === 'VIP') vipCount++;
+				if (amtCell) {
+					const raw = (amtCell.textContent || '').replace(/[^0-9.\-]/g, '');
+					const v = parseFloat(raw || '0');
+					if (!isNaN(v)) revenueSum += v;
+				}
+			});
+		// Update DOM (use explicit IDs to avoid altering layout)
+		const totalBookingsEl = document.getElementById('totalBookingsCount');
+		const totalCustomersEl = document.getElementById('totalCustomersCount');
+		const vipEl = document.getElementById('vipBookingsCount');
+		const revEl = document.getElementById('revenueCount');
+		if (totalBookingsEl) totalBookingsEl.textContent = totalBookingsVisible;
+		if (totalCustomersEl) totalCustomersEl.textContent = customers.size;
+		if (vipEl) vipEl.textContent = vipCount;
+		if (revEl) revEl.textContent = '₹' + revenueSum.toLocaleString(undefined, { maximumFractionDigits: 0 });
+		}
+
 		document.getElementById('searchInput').addEventListener('keyup', function() {
 			const searchTerm = this.value.toLowerCase();
 			const rows = document.querySelectorAll('tbody tr');
@@ -201,6 +242,34 @@
 				const text = row.textContent.toLowerCase();
 				row.style.display = text.includes(searchTerm) ? '' : 'none';
 			});
+			updateStats();
+		});
+
+		// Filter by match dropdown
+		var matchFilter = document.getElementById('matchFilter');
+		if (matchFilter) {
+			matchFilter.addEventListener('change', function() {
+				const val = this.value;
+				const rows = document.querySelectorAll('tbody tr');
+				rows.forEach(row => {
+					if (!val) { row.style.display = ''; return; }
+					const matchCell = row.cells[2]; // Match column
+					if (!matchCell) { row.style.display = ''; return; }
+					// match id stored in data attribute on row
+					const rowMatchId = row.getAttribute('data-matchid');
+					if (rowMatchId === val) {
+						row.style.display = '';
+					} else {
+						row.style.display = 'none';
+					}
+				});
+				updateStats();
+			});
+		}
+
+		// Initial stats update on load
+		document.addEventListener('DOMContentLoaded', function() {
+			updateStats();
 		});
 	</script>
 }

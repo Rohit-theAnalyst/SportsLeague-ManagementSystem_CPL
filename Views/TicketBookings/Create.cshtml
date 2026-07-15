@@ -26,6 +26,7 @@
 		<div class="card border-0 shadow-sm create-card" style="max-width: 650px; margin: 0 auto; background:#ffffff;">
 			<div class="card-body" style="padding:30px; background:#ffffff;">
 				<form asp-action="Create" method="post">
+					@Html.AntiForgeryToken()
 					<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 					<style>
 						.create-card { background: #ffffff !important; }
@@ -90,29 +91,34 @@
 					<!-- Price Per Ticket -->
 					<div class="mb-3">
 						<label class="form-label fw-bold" for="pricePerTicket">Price Per Ticket</label>
-						<input id="pricePerTicket" name="PricePerTicket" type="text" class="form-control rounded-2" readonly>
+						<input id="pricePerTicket" name="PricePerTicketDisplay" type="text" class="form-control rounded-2" readonly>
+						<input id="pricePerTicketHidden" name="PricePerTicket" type="hidden" />
 						<span asp-validation-for="PricePerTicket" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Total Price -->
 					<div class="mb-3">
 						<label class="form-label fw-bold" for="totalPrice">Total Price</label>
-						<input id="totalPrice" name="TotalPrice" type="text" class="form-control rounded-2" readonly>
+						<input id="totalPrice" name="TotalPriceDisplay" type="text" class="form-control rounded-2" readonly>
+						<input id="totalPriceHidden" name="TotalPrice" type="hidden" />
 						<span asp-validation-for="TotalPrice" class="text-danger d-block mt-1"></span>
 					</div>
 
-					<!-- Booking Status -->
+					<!-- Payment Method -->
 					<div class="mb-3">
-						<label asp-for="BookingStatus" class="form-label fw-bold">Status</label>
-						<select asp-for="BookingStatus" class="form-select rounded-2">
-							<option value="Pending">Pending</option>
-							<option value="Confirmed">Confirmed</option>
-							<option value="Cancelled">Cancelled</option>
+						<label class="form-label fw-bold" for="paymentMethod">Payment Method *</label>
+						<select id="paymentMethod" name="PaymentMethod" class="form-select rounded-2" asp-for="PaymentMethod" required>
+							<option value="">Select Payment Method</option>
+			<option value="Cash">Cash</option>
+			<option value="UPI">UPI</option>
+			<option value="Card">Card</option>
+			<option value="Net Banking">Net Banking</option>
 						</select>
-						<span asp-validation-for="BookingStatus" class="text-danger d-block mt-1"></span>
+						<span asp-validation-for="PaymentMethod" class="text-danger d-block mt-1"></span>
 					</div>
 
 					<!-- Seat Number -->
+					<!-- No-op placeholder to keep patch chaining consistent -->
 					<div class="mb-4">
 						<label asp-for="SeatNumber" class="form-label fw-bold">Seat Number</label>
 						<input asp-for="SeatNumber" class="form-control rounded-2" placeholder="Enter seat number">
@@ -133,7 +139,7 @@
 @section Scripts {
 	<partial name="_ValidationScriptsPartial" />
 	<script>
-		const prices = { 'General': 500, 'Premium': 1500, 'VIP': 3000, 'Box': 5000 };
+		const prices = { 'General': 800, 'Premium': 1500, 'VIP': 3000, 'Box': 5000 };
 		function calculate() {
 			const catEl = document.getElementById('category');
 			const numEl = document.getElementById('numberOfTickets');
@@ -148,6 +154,48 @@
 		document.addEventListener('DOMContentLoaded', function() {
 			var cat = document.getElementById('category');
 			var num = document.getElementById('numberOfTickets');
+			if (cat) cat.addEventListener('change', calculate);
+			if (num) num.addEventListener('input', calculate);
+			calculate();
+
+
+			// Payment method selection handling: show payment received after ~2s
+			var paymentEl = document.getElementById('paymentMethod');
+			if (paymentEl) {
+				paymentEl.addEventListener('change', function(){
+					// Use unobtrusive validation to show/hide messages via asp-validation-for on server-side
+					if (!paymentEl.value) {
+						return;
+					}
+					setTimeout(function(){
+						alert('Payment Received Successfully!');
+					}, 2000);
+				});
+			}
+
+			// Price formatting: display with currency symbol, but set hidden numeric inputs for model binding
+			function formatCurrency(val) { return '₹' + (val || 0).toFixed(2); }
+
+			function calculate() {
+				const catEl = document.getElementById('category');
+				const numEl = document.getElementById('numberOfTickets');
+				const priceEl = document.getElementById('pricePerTicket');
+				const totalEl = document.getElementById('totalPrice');
+				const priceHidden = document.getElementById('pricePerTicketHidden');
+				const totalHidden = document.getElementById('totalPriceHidden');
+				const cat = catEl ? catEl.value : '';
+				const num = parseInt(numEl ? numEl.value : '0') || 0;
+				const price = prices[cat] || 0;
+				if (priceEl) priceEl.value = formatCurrency(price);
+				if (priceHidden) priceHidden.value = price.toString();
+				const total = price * num;
+				if (totalEl) totalEl.value = formatCurrency(total);
+				if (totalHidden) totalHidden.value = total.toString();
+			}
+
+			// Rewire category/number listeners to use updated calculate
+			if (cat) cat.removeEventListener('change', calculate);
+			if (num) num.removeEventListener('input', calculate);
 			if (cat) cat.addEventListener('change', calculate);
 			if (num) num.addEventListener('input', calculate);
 			calculate();
